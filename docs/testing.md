@@ -1,0 +1,77 @@
+# Testing
+
+## Unit tests
+
+Vitest runs in jsdom. Config: `vitest.config.ts`.
+
+```bash
+npm run test:unit
+```
+
+Setup file `src/test/setup.ts`:
+
+- loads jest-dom matchers
+- installs the blog API fetch mock
+- resets category/author caches before each test
+- stubs `scrollTo` and `matchMedia`
+
+### API mock
+
+`src/test/blogApiMock.ts` intercepts `/api/v1/*` and serves fixture posts derived from `src/blog/articles.ts`. Other URLs fall through to the real `fetch`.
+
+The mock supports:
+
+- `GET /api/v1/posts` with `q`, `categoryId`, `page`, `perPage`
+- `GET /api/v1/posts/:slug`
+- `GET /api/v1/posts/:slug/seo-meta`
+- `GET /api/v1/categories`
+- `GET /api/v1/users/:authorId`
+
+Unknown slugs return 404 envelopes, which the client maps to `null`.
+
+### Suites
+
+| File | Focus |
+| --- | --- |
+| `src/__tests__/App.test.tsx` | world, blog, article, missing routes |
+| `src/pages/__tests__/BlogPage.test.tsx` | listing, search, category, load more, empty |
+| `src/pages/__tests__/BlogDetailPage.test.tsx` | article tools and not-found |
+| `src/blog/__tests__/api.test.ts` | client mapping, search, related, adjacent |
+| `src/blog/__tests__/markdown.test.ts` | markdown blocks and reading time |
+| `src/blog/__tests__/format.test.ts` | date and reading labels |
+| `src/router/__tests__/*` | path parsing and navigation helpers |
+| `src/components/__tests__/SeoHead.test.tsx` | duplicate `og:type` tags |
+| `src/components/blog/__tests__/BlogArticleContent.test.tsx` | every article block type |
+| `src/context/__tests__/*` | theme helpers and hook |
+
+`App.test.tsx` mocks `PortfolioWorld` so routing tests do not boot the scroll engine.
+
+## End-to-end tests
+
+Playwright config: `playwright.config.ts`. Chromium only. Base URL is `http://127.0.0.1:$PORT` (default 8443). The runner reuses an existing Vite server outside CI.
+
+```bash
+npm run test:e2e
+```
+
+| File | Focus |
+| --- | --- |
+| `e2e/home.spec.ts` | world hash, Blog nav link |
+| `e2e/blog.spec.ts` | listing, search/filter/load more, article SEO, 404, history |
+
+E2E hits the live blog API through the Vite proxy. Those specs expect published posts. If the API is empty, listing assertions fail even though the empty-state UI is correct.
+
+Current live-data assumptions in `e2e/blog.spec.ts`:
+
+- newest featured post is `Schema is architecture`
+- search `cache` finds `The cache is a contract`
+- category `AI` finds `Agents need architecture, not just prompts`
+- article SEO is checked on `/blog/the-queue-is-a-design-decision`
+
+## Typecheck
+
+```bash
+npx tsc --noEmit
+```
+
+`tsconfig.json` includes `src` and `vite.config.ts`.
