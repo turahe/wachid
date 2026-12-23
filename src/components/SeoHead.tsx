@@ -45,15 +45,15 @@ const KEYWORDS = [
 
 function setMeta(name: string, attr: 'name' | 'property', content: string) {
   if (typeof document === 'undefined') return;
-  let el = document.head.querySelector<HTMLMetaElement>(
-    `meta[${attr}="${name}"]`,
-  );
-  if (!el) {
-    el = document.createElement('meta');
+  const nodes = document.head.querySelectorAll<HTMLMetaElement>(`meta[${attr}="${name}"]`);
+  if (nodes.length === 0) {
+    const el = document.createElement('meta');
     el.setAttribute(attr, name);
+    el.setAttribute('content', content);
     document.head.appendChild(el);
+    return;
   }
-  el.setAttribute('content', content);
+  nodes.forEach((el) => el.setAttribute('content', content));
 }
 
 function setLink(rel: string, href: string) {

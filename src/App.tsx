@@ -4,32 +4,7 @@ import PortfolioWorld from './sections/PortfolioWorld';
 import { ThemeProvider } from './context/ThemeContext';
 import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
-
-const WORLD_HASH = '#/world';
-
-type Route =
-  | { name: 'world' }
-  | { name: 'blog' }
-  | { name: 'article'; slug: string }
-  | { name: 'missing' };
-
-function parseRoute(): Route {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  if (path === '/blog') return { name: 'blog' };
-  const article = path.match(/^\/blog\/([^/]+)$/);
-  if (article) return { name: 'article', slug: decodeURIComponent(article[1]) };
-  if (path === '/') return { name: 'world' };
-  return { name: 'missing' };
-}
-
-function keepWorldHash() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  if (path !== '/') return;
-  const hash = window.location.hash || '';
-  if (hash === WORLD_HASH || hash === '#sw-top') return;
-  const next = `${window.location.pathname}${window.location.search}${WORLD_HASH}`;
-  window.history.replaceState(null, '', next);
-}
+import { keepWorldHash, parseRoute, type Route } from './router/routes';
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() =>
