@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Cursor from './components/Cursor';
 import Nav from './components/Nav';
 import SeoHead from './components/SeoHead';
@@ -11,9 +12,22 @@ import AISection from './sections/AISection';
 import Projects from './sections/Projects';
 import Philosophy from './sections/Philosophy';
 import Contact from './sections/Contact';
+import PortfolioWorld from './sections/PortfolioWorld';
 import { ThemeProvider } from './context/ThemeContext';
 
-function AppContent() {
+function useHashRoute(): string {
+  const [hash, setHash] = useState<string>(() =>
+    typeof window === 'undefined' ? '' : window.location.hash || ''
+  );
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash || '');
+    window.addEventListener('hashchange', onHash, { passive: true });
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  return hash;
+}
+
+function PortfolioSPA() {
   return (
     <div className="bg-token-bg text-token overflow-hidden transition-theme">
       <a
@@ -41,13 +55,21 @@ function AppContent() {
 }
 
 export default function App() {
+  const hash = useHashRoute();
+  const isWorld = hash === '#/world';
+
   return (
     <ThemeProvider>
       <SeoHead
-        canonicalPath="/"
+        canonicalPath={isWorld ? '/#/world' : '/'}
         ogImage="/og.svg"
+        title={
+          isWorld
+            ? 'Nur Wachid — Scroll World · Systems · Infrastructure · AI'
+            : undefined
+        }
       />
-      <AppContent />
+      {isWorld ? <PortfolioWorld /> : <PortfolioSPA />}
     </ThemeProvider>
   );
 }

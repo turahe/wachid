@@ -57,7 +57,7 @@ export default function Nav() {
           className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-token transition-colors"
           aria-label="Go to top"
         >
-          AC
+          NW
         </button>
 
         {/* Desktop links */}
@@ -75,6 +75,13 @@ export default function Nav() {
         </div>
 
         <div className="hidden md:flex items-center gap-6">
+          <a
+            href="#/world"
+            className="font-display text-token-muted text-[11px] tracking-[0.1em] uppercase transition-colors hover:text-current"
+            title="Scroll-world camera-flythrough portfolio variant"
+          >
+            Scroll World ↗
+          </a>
           <a
             href="https://github.com"
             target="_blank"
