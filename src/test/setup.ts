@@ -1,4 +1,13 @@
 import '@testing-library/jest-dom/vitest';
+import { beforeEach } from 'vitest';
+import { resetBlogApiCache } from '../blog/api';
+import { installBlogApiMock } from './blogApiMock';
+
+installBlogApiMock();
+
+beforeEach(() => {
+  resetBlogApiCache();
+});
 
 Object.defineProperty(window, 'scrollTo', {
   writable: true,

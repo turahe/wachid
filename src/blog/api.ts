@@ -1,44 +1,122 @@
-import { ARTICLES } from './articles';
+import {
+  apiGet,
+  apiGetOptional,
+  BlogApiError,
+  type ApiCategory,
+  type ApiPost,
+  type ApiPublicProfile,
+  type ApiSeoMeta,
+  type PaginatedPosts,
+} from './client';
+import { authorFromProfile, mapPostToArticle } from './mapPost';
 import type { Article, ArticleQuery } from './types';
 
-/**
- * Blog content access.
- * Today this reads local published articles. Swap the body of these
- * functions for a CMS/API client later without changing page components.
- */
-export async function listArticles(query: ArticleQuery = {}): Promise<Article[]> {
-  const search = query.search?.trim().toLowerCase() ?? '';
-  const category = query.category?.trim() ?? '';
+const PAGE_SIZE = 100;
 
-  return ARTICLES.filter((article) => article.status === 'published')
-    .filter((article) => (category && category !== 'All' ? article.category === category : true))
-    .filter((article) => {
-      if (!search) return true;
-      const haystack = [
-        article.title,
-        article.excerpt,
-        article.subtitle,
-        article.category,
-        article.author.name,
-        ...article.tags,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(search);
-    })
-    .sort((a, b) => b.published_at.localeCompare(a.published_at));
+let categoriesCache: Promise<ApiCategory[]> | null = null;
+const authorCache = new Map<string, Promise<ApiPublicProfile | null>>();
+
+async function loadCategories(): Promise<ApiCategory[]> {
+  if (!categoriesCache) {
+    categoriesCache = apiGet<{ items: ApiCategory[] }>('/categories').then((result) => result.data.items ?? []);
+  }
+  return categoriesCache;
+}
+
+async function loadAuthor(authorId: string): Promise<ApiPublicProfile | null> {
+  const cached = authorCache.get(authorId);
+  if (cached) return cached;
+  const pending = apiGetOptional<ApiPublicProfile>(`/users/${encodeURIComponent(authorId)}`);
+  authorCache.set(authorId, pending);
+  return pending;
+}
+
+async function fetchPostPage(query: {
+  page: number;
+  search?: string;
+  categoryId?: string;
+}): Promise<PaginatedPosts> {
+  const result = await apiGet<ApiPost[]>('/posts', {
+    page: query.page,
+    perPage: PAGE_SIZE,
+    q: query.search,
+    categoryId: query.categoryId,
+  });
+  return {
+    items: result.data ?? [],
+    page: result.envelope.meta?.currentPage ?? query.page,
+    lastPage: result.envelope.meta?.lastPage ?? 1,
+    total: result.envelope.meta?.total ?? result.data.length,
+  };
+}
+
+async function fetchAllPosts(query: { search?: string; categoryId?: string } = {}): Promise<ApiPost[]> {
+  const first = await fetchPostPage({ page: 1, ...query });
+  const posts = [...first.items];
+  for (let page = 2; page <= first.lastPage; page += 1) {
+    const next = await fetchPostPage({ page, ...query });
+    posts.push(...next.items);
+  }
+  return posts;
+}
+
+async function mapPosts(posts: ApiPost[], featuredSlug?: string): Promise<Article[]> {
+  const categories = await loadCategories();
+  const authors = new Map<string, ApiPublicProfile | null>();
+  await Promise.all(
+    [...new Set(posts.map((post) => post.authorId).filter(Boolean))].map(async (authorId) => {
+      authors.set(authorId, await loadAuthor(authorId));
+    }),
+  );
+
+  return posts.map((post, index) =>
+    mapPostToArticle(post, {
+      categories,
+      author: authorFromProfile(authors.get(post.authorId) ?? null),
+      featured: featuredSlug ? post.slug === featuredSlug : index === 0,
+    }),
+  );
+}
+
+export async function listArticles(query: ArticleQuery = {}): Promise<Article[]> {
+  const search = query.search?.trim() ?? '';
+  const category = query.category?.trim() ?? '';
+  const categories = await loadCategories();
+  const categoryId =
+    category && category !== 'All' ? categories.find((item) => item.name === category)?.id : undefined;
+
+  if (category && category !== 'All' && !categoryId) return [];
+
+  const posts = await fetchAllPosts({
+    search: search || undefined,
+    categoryId,
+  });
+  return mapPosts(posts);
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
-  const article = ARTICLES.find((item) => item.slug === slug && item.status === 'published');
-  return article ?? null;
+  try {
+    const result = await apiGet<ApiPost>(`/posts/${encodeURIComponent(slug)}`);
+    const post = result.data;
+    const [categories, profile, seo] = await Promise.all([
+      loadCategories(),
+      loadAuthor(post.authorId),
+      apiGetOptional<ApiSeoMeta>(`/posts/${encodeURIComponent(slug)}/seo-meta`),
+    ]);
+    return mapPostToArticle(post, {
+      categories,
+      author: authorFromProfile(profile),
+      seo,
+    });
+  } catch (error) {
+    if (error instanceof BlogApiError && error.status === 404) return null;
+    throw error;
+  }
 }
 
 export async function listCategories(): Promise<string[]> {
-  const set = new Set(
-    ARTICLES.filter((article) => article.status === 'published').map((article) => article.category),
-  );
-  return ['All', ...Array.from(set)];
+  const categories = await loadCategories();
+  return ['All', ...categories.map((category) => category.name)];
 }
 
 export async function getAdjacentArticles(slug: string): Promise<{
@@ -68,6 +146,7 @@ export async function getRelatedArticles(slug: string, limit = 3): Promise<Artic
     .slice(0, limit);
 }
 
-export function publishedArticles(): Article[] {
-  return ARTICLES.filter((article) => article.status === 'published');
+export function resetBlogApiCache(): void {
+  categoriesCache = null;
+  authorCache.clear();
 }

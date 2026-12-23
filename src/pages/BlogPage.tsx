@@ -21,6 +21,7 @@ export default function BlogPage() {
   const [category, setCategory] = useState('All');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [ready, setReady] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.blog = 'on';
@@ -32,14 +33,20 @@ export default function BlogPage() {
   useEffect(() => {
     let cancelled = false;
     setReady(false);
-    Promise.all([listArticles({ search, category }), listCategories()]).then(
-      ([nextArticles, nextCategories]) => {
+    setError(null);
+    Promise.all([listArticles({ search, category }), listCategories()])
+      .then(([nextArticles, nextCategories]) => {
         if (cancelled) return;
         setArticles(nextArticles);
         setCategories(nextCategories);
         setReady(true);
-      },
-    );
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setArticles([]);
+        setError('Could not load articles from the blog API.');
+        setReady(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -79,7 +86,7 @@ export default function BlogPage() {
           <BlogSearch value={search} onChange={setSearch} />
           <BlogCategory categories={categories} active={category} onChange={setCategory} />
         </section>
-        {featured ? (
+        {ready && !error && featured ? (
           <section className="blog-section" aria-labelledby="featured-heading">
             <h2 id="featured-heading" className="blog-section__title">
               Featured
@@ -91,12 +98,29 @@ export default function BlogPage() {
           <h2 id="latest-heading" className="blog-section__title">
             Latest articles
           </h2>
-          {ready ? <BlogGrid articles={latest} /> : <p className="blog-empty">Loading articles…</p>}
-          <BlogPagination
-            visible={latest.length}
-            total={latestTotal}
-            onLoadMore={() => setVisible((count) => count + PAGE_SIZE)}
-          />
+          {!ready ? <p className="blog-empty">Loading articles…</p> : null}
+          {ready && error ? (
+            <p className="blog-empty" role="alert">
+              {error}
+            </p>
+          ) : null}
+          {ready && !error ? (
+            <BlogGrid
+              articles={latest}
+              emptyLabel={
+                search.trim() || category !== 'All'
+                  ? 'No articles match that search. Try another word or category.'
+                  : 'No published articles yet.'
+              }
+            />
+          ) : null}
+          {ready && !error ? (
+            <BlogPagination
+              visible={latest.length}
+              total={latestTotal}
+              onLoadMore={() => setVisible((count) => count + PAGE_SIZE)}
+            />
+          ) : null}
         </section>
       </main>
     </div>

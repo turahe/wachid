@@ -4,7 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 import seoPlugin from './vite.seo-plugin.ts'
-import { ARTICLES } from './src/blog/articles.ts'
 
 const siteConfiguration: {
   title: string
@@ -61,12 +60,6 @@ export default defineConfig(({ mode }) => {
         routes: [
           { path: '/', changefreq: 'monthly', priority: 1.0 },
           { path: '/blog', changefreq: 'weekly', priority: 0.8 },
-          ...ARTICLES.filter((article) => article.status === 'published').map((article) => ({
-            path: `/blog/${article.slug}`,
-            lastmod: article.updated_at,
-            changefreq: 'monthly' as const,
-            priority: 0.7,
-          })),
         ],
       }),
     ],
@@ -79,10 +72,22 @@ export default defineConfig(({ mode }) => {
       host,
       port,
       strictPort: true,
+      proxy: {
+        '/api': {
+          target: process.env.BLOG_API_ORIGIN || 'http://127.0.0.1:8080',
+          changeOrigin: true,
+        },
+      },
     },
     preview: {
       host,
       port,
+      proxy: {
+        '/api': {
+          target: process.env.BLOG_API_ORIGIN || 'http://127.0.0.1:8080',
+          changeOrigin: true,
+        },
+      },
     },
   }
 })

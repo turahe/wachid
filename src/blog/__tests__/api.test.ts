@@ -5,7 +5,6 @@ import {
   getRelatedArticles,
   listArticles,
   listCategories,
-  publishedArticles,
 } from '../api';
 
 describe('blog api', () => {
@@ -30,13 +29,14 @@ describe('blog api', () => {
       const haystack = [article.title, article.excerpt, article.subtitle, ...article.tags]
         .join(' ')
         .toLowerCase();
-      return haystack.includes('cache');
+      return haystack.includes('cache') || article.content.some((block) => JSON.stringify(block).toLowerCase().includes('cache'));
     })).toBe(true);
   });
 
   it('returns an article by slug and null for unknown slugs', async () => {
     const article = await getArticleBySlug('the-queue-is-a-design-decision');
     expect(article?.title).toBe('The queue is a design decision');
+    expect(article?.content.some((block) => block.type === 'h2')).toBe(true);
     expect(await getArticleBySlug('does-not-exist')).toBeNull();
   });
 
@@ -59,9 +59,5 @@ describe('blog api', () => {
     expect(related).toHaveLength(3);
     expect(related.every((article) => article.slug !== 'the-queue-is-a-design-decision')).toBe(true);
     expect(related[0].category).toBe('Systems');
-  });
-
-  it('exposes published articles for sitemap generation', () => {
-    expect(publishedArticles().every((article) => article.status === 'published')).toBe(true);
   });
 });

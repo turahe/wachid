@@ -19,6 +19,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
     previous: null,
     next: null,
   });
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.blog = 'on';
@@ -30,14 +31,19 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
   useEffect(() => {
     let cancelled = false;
     setArticle(undefined);
-    Promise.all([getArticleBySlug(slug), getRelatedArticles(slug), getAdjacentArticles(slug)]).then(
-      ([nextArticle, nextRelated, nextAdjacent]) => {
+    setError(null);
+    Promise.all([getArticleBySlug(slug), getRelatedArticles(slug), getAdjacentArticles(slug)])
+      .then(([nextArticle, nextRelated, nextAdjacent]) => {
         if (cancelled) return;
         setArticle(nextArticle);
         setRelated(nextRelated);
         setAdjacent(nextAdjacent);
-      },
-    );
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setArticle(null);
+        setError('Could not load this article from the blog API.');
+      });
     return () => {
       cancelled = true;
     };
@@ -58,14 +64,14 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
     return (
       <div className="blog-shell">
         <SeoHead
-          title="Article not found · Nur Wachid"
-          description="That article is missing or unpublished."
+          title={error ? 'Article unavailable · Nur Wachid' : 'Article not found · Nur Wachid'}
+          description={error ?? 'That article is missing or unpublished.'}
           canonicalPath={`/blog/${slug}`}
         />
         <BlogNav current="article" />
         <main className="blog-missing">
-          <h1>Article not found</h1>
-          <p>That slug does not match a published article.</p>
+          <h1>{error ? 'Article unavailable' : 'Article not found'}</h1>
+          <p>{error ?? 'That slug does not match a published article.'}</p>
           <BlogLink href="/blog" className="blog-featured__cta">
             Back to Blog
           </BlogLink>
