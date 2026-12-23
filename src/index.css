@@ -1,9 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Titan+One&display=swap');
 @import 'tailwindcss';
+@import './blog.css';
 
 @theme {
-  --font-display: 'Bricolage Grotesque', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Titan One', sans-serif;
+  --font-body: 'Fredoka', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Design system tokens */
@@ -78,7 +79,7 @@ body {
   padding: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: 'Fredoka', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -157,7 +158,11 @@ body {
   .border-r-token { border-right: 1px solid var(--color-border); }
 
   /* Typography families (matches DESIGN.md) */
-  .font-display { font-family: var(--font-display); }
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
   .font-body { font-family: var(--font-body); }
   .font-mono { font-family: var(--font-mono); }
 
@@ -183,23 +188,71 @@ body {
   }
   .display-heading {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 400;
     line-height: 0.95;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.01em;
     font-size: clamp(2.5rem, 7vw, 6rem);
   }
   .section-heading {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    letter-spacing: 0.01em;
     line-height: 1;
     font-size: clamp(2rem, 5vw, 4rem);
   }
   .body-copy {
     font-family: var(--font-body);
     color: var(--color-text-secondary);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.7;
+  }
+
+  /* Brick-world stage: fixed canvas behind the existing homepage chapters */
+  .lego-world {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  html[data-lego-world='on'] .lego-stage main > section {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-bg) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 62%, transparent) 46%,
+      color-mix(in srgb, var(--color-bg) 28%, transparent) 100%
+    );
+  }
+
+  html[data-lego-world='on'] .hero-vignette {
+    opacity: 0.35;
+  }
+
+  html[data-lego-world='on'] .hero-left-fade {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 40%, transparent) 42%,
+      transparent 78%
+    ) !important;
+  }
+
+  html[data-lego-world='on'] .hero-bottom-fade {
+    opacity: 0.45;
+  }
+
+  html[data-lego-world='on'] .nav-scrolled {
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  }
+
+  @media (max-width: 767px) {
+    html[data-lego-world='on'] .lego-stage main > section {
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-bg) 78%, transparent) 0%,
+        color-mix(in srgb, var(--color-bg) 88%, transparent) 100%
+      );
+    }
   }
 
   /* Semantic transition token for theme swaps */

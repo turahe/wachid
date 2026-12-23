@@ -98,7 +98,7 @@ export default function Curiosity() {
             style={{ opacity: converged ? 1 : 0, transitionDelay: '0.6s' }}
           >
             <p
-              className="font-display font-extrabold text-center text-token text-[clamp(1.75rem,4vw,3rem)] leading-none tracking-[-0.025em]"
+              className="font-display text-center text-token text-[clamp(1.75rem,4vw,3rem)] leading-none tracking-[0.01em]"
             >
               Questions become systems.
             </p>

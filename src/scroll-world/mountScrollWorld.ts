@@ -39,6 +39,7 @@ export interface SwSection {
 export interface SwConfig {
   brand?: { name: string; href?: string }
   cta?: { label: string; href: string }
+  extraLinks?: { label: string; href: string }[]
   hint?: string
   nav?: boolean
   atmosphere?: boolean
@@ -118,10 +119,10 @@ function injectCSS() {
   .sw-scrollbar span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--sw-accent);}
   .sw-topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(14px,2.4vw,26px) clamp(18px,5vw,64px);}
   .sw-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--sw-ink);}
-  .sw-brand__mark{width:24px;height:28px;border-radius:7px 7px 10px 10px;background:linear-gradient(160deg,var(--sw-accent),color-mix(in srgb,var(--sw-accent) 55%,#000));box-shadow:0 6px 14px color-mix(in srgb,var(--sw-accent) 35%,transparent);}
+  .sw-brand__mark{width:28px;height:28px;border-radius:7px;object-fit:cover;display:block;}
   .sw-brand__name{font-family:var(--sw-font-display);font-weight:700;font-size:1.1rem;}
   .sw-nav{display:flex;gap:4px;padding:5px;background:color-mix(in srgb,#101010 55%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--sw-accent) 18%,transparent);border-radius:999px;}
-  .sw-nav__item{font:inherit;font-size:.82rem;color:var(--sw-ink-soft);border:0;background:transparent;cursor:pointer;padding:7px 14px;border-radius:999px;transition:color .25s,background .25s;}
+  .sw-nav__item{font:inherit;font-size:.82rem;color:var(--sw-ink-soft);border:0;background:transparent;cursor:pointer;padding:7px 14px;border-radius:999px;transition:color .25s,background .25s;text-decoration:none;display:inline-flex;align-items:center;}
   .sw-nav__item:hover{color:var(--sw-ink);} .sw-nav__item.is-active{color:#050505;background:var(--sw-accent);}
   .sw-topcta{text-decoration:none;font-weight:600;font-size:.9rem;color:#050505;background:var(--sw-ink);padding:10px 20px;border-radius:999px;white-space:nowrap;}
   .sw-stage{position:fixed;inset:0;z-index:10;pointer-events:none;}
@@ -155,7 +156,8 @@ function injectCSS() {
   @keyframes sw-wheel{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:17px}}
   .sw-track{position:relative;z-index:1;width:100%;pointer-events:none;}
   @media (max-width:860px){
-    .sw-nav{display:none;}
+    .sw-nav__item:not(.sw-nav__page){display:none;}
+    .sw-nav{padding:4px;}
     .sw-copylayer::before{width:100%;height:62%;top:auto;bottom:0;background:linear-gradient(0deg,var(--sw-bg) 10%,color-mix(in srgb,var(--sw-bg) 72%,transparent) 48%,transparent 100%);}
     .sw-copy{left:clamp(18px,5vw,64px);right:clamp(18px,5vw,64px);top:auto;bottom:clamp(64px,14vh,120px);transform:none;width:auto;max-width:560px;}
     .sw-copy{bottom:calc(clamp(56px,12dvh,110px) + env(safe-area-inset-bottom));}
@@ -295,7 +297,12 @@ export function mountScrollWorld(container: HTMLElement, config: SwConfig): SwHa
   if (config.brand) {
     const brand = el('a', 'sw-brand') as HTMLAnchorElement
     brand.href = config.brand.href || '#'
-    brand.appendChild(el('span', 'sw-brand__mark'))
+    const mark = el('img', 'sw-brand__mark') as HTMLImageElement
+    mark.src = '/brand/logo-mark.png'
+    mark.alt = ''
+    mark.width = 28
+    mark.height = 28
+    brand.appendChild(mark)
     const nm = el('span', 'sw-brand__name')
     nm.textContent = config.brand.name || ''
     brand.appendChild(nm)
@@ -368,6 +375,15 @@ export function mountScrollWorld(container: HTMLElement, config: SwConfig): SwHa
       nav.appendChild(b)
     }
   })
+
+  if (config.nav !== false && config.extraLinks) {
+    config.extraLinks.forEach((link) => {
+      const a = el('a', 'sw-nav__item sw-nav__page') as HTMLAnchorElement
+      a.href = link.href
+      a.textContent = link.label
+      nav.appendChild(a)
+    })
+  }
 
   // math
   const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))

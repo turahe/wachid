@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 import seoPlugin from './vite.seo-plugin.ts'
+import { ARTICLES } from './src/blog/articles.ts'
 
 const siteConfiguration: {
   title: string
@@ -18,7 +19,7 @@ const siteConfiguration: {
     'Senior software engineer designing and shipping production distributed systems, infrastructure, and AI engineering.',
   language: 'en',
   robots: { index: true },
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.ico' },
   openGraph: { image: '/og.svg' },
 }
 
@@ -57,7 +58,16 @@ export default defineConfig(({ mode }) => {
         ],
         author: 'Nur Wachid',
         index: siteConfiguration.robots?.index !== false,
-        routes: [{ path: '/', changefreq: 'monthly', priority: 1.0 }],
+        routes: [
+          { path: '/', changefreq: 'monthly', priority: 1.0 },
+          { path: '/blog', changefreq: 'weekly', priority: 0.8 },
+          ...ARTICLES.filter((article) => article.status === 'published').map((article) => ({
+            path: `/blog/${article.slug}`,
+            lastmod: article.updated_at,
+            changefreq: 'monthly' as const,
+            priority: 0.7,
+          })),
+        ],
       }),
     ],
     resolve: {

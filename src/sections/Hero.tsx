@@ -48,11 +48,12 @@ function useTypewriter(lines: typeof SEQUENCE, speed = 32) {
   return { displayed, ready };
 }
 
-export default function Hero() {
+export default function Hero({ showNetwork = true }: { showNetwork?: boolean }) {
   const { displayed, ready } = useTypewriter(SEQUENCE, 32);
   const colors = useThemeColor();
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.innerWidth < 768;
+  const networkVisible = showNetwork && !prefersReduced;
 
   return (
     <section
@@ -60,8 +61,8 @@ export default function Hero() {
       className="relative min-h-screen flex flex-col justify-end overflow-hidden"
       aria-label="Introduction"
     >
-      {/* 3D network */}
-      {!prefersReduced && (
+      {/* 3D network — fallback when the brick world is unavailable */}
+      {networkVisible && (
         <div className="absolute inset-0 z-0 opacity-60">
           <NetworkScene reduced={isMobile} />
         </div>
@@ -69,19 +70,19 @@ export default function Hero() {
 
       {/* Subtle radial vignette */}
       <div
-        className="absolute inset-0 z-10 pointer-events-none"
+        className="hero-vignette absolute inset-0 z-10 pointer-events-none"
         style={{
           background: `radial-gradient(ellipse 100% 80% at 60% 40%, transparent 20%, ${colors.bg}66 55%, ${colors.bg}dd 80%, ${colors.bg} 100%)`,
         }}
       />
       {/* Left fade */}
       <div
-        className="absolute inset-0 z-10 pointer-events-none"
+        className="hero-left-fade absolute inset-0 z-10 pointer-events-none"
         style={{ background: `linear-gradient(to right, ${colors.bg} 30%, transparent 70%)` }}
       />
       {/* Bottom fade */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-48 z-10 pointer-events-none"
+        className="hero-bottom-fade absolute bottom-0 left-0 right-0 h-48 z-10 pointer-events-none"
         style={{ background: `linear-gradient(to bottom, transparent, ${colors.bg})` }}
       />
 
@@ -121,7 +122,7 @@ export default function Hero() {
           style={{ opacity: ready ? 1 : 0, transform: ready ? 'none' : 'translateY(20px)' }}
         >
           <h1
-            className="font-extrabold leading-[0.95] mb-8 font-display tracking-[-0.03em]"
+            className="leading-[0.95] mb-8 font-display tracking-[0.01em]"
             style={{
               fontSize: 'clamp(3.5rem, 9vw, 7.5rem)',
               color: colors.text,

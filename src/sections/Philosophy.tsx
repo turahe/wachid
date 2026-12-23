@@ -56,7 +56,7 @@ export default function Philosophy() {
         </p>
         <h2
           id="philosophy-heading"
-          className="font-display font-extrabold leading-[0.95] text-token mb-20 tracking-[-0.03em]"
+          className="font-display leading-[0.95] text-token mb-20 tracking-[0.01em]"
           style={{
             fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
           }}
@@ -89,7 +89,7 @@ export default function Philosophy() {
                 className="py-8 md:pr-12 border-r border-token"
               >
                 <h3
-                  className="font-bold leading-snug transition-colors duration-300 font-display text-token tracking-[-0.02em]"
+                  className="leading-snug transition-colors duration-300 font-display text-token tracking-[0.01em]"
                   style={{
                     fontSize: 'clamp(1.1rem, 2vw, 1.5rem)',
                   }}
@@ -117,7 +117,7 @@ export default function Philosophy() {
         aria-hidden="true"
       >
         <p
-          className="font-black uppercase font-display text-token opacity-[0.02] leading-[0.85] tracking-[-0.04em]"
+          className="uppercase font-display text-token opacity-[0.02] leading-[0.85] tracking-[0.01em]"
           style={{
             fontSize: 'clamp(6rem, 18vw, 18rem)',
           }}

@@ -38,7 +38,7 @@ export default function Contact() {
             </p>
             <h2
               id="contact-heading"
-              className="font-display font-extrabold leading-[0.95] text-token mb-8 tracking-[-0.03em]"
+              className="font-display leading-[0.95] text-token mb-8 tracking-[0.01em]"
               style={{
                 fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
               }}

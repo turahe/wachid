@@ -109,7 +109,6 @@ export default function PortfolioWorld() {
         linger: 0.55,
         cta: {
           primary: { label: 'Email me', href: 'mailto:wachid@outlook.com' },
-          secondary: { label: 'Go to portfolio', href: '/' },
         },
         ...slug('07_contact'),
       },
@@ -133,8 +132,9 @@ export default function PortfolioWorld() {
     ]
 
     handleRef.current = mountScrollWorld(ref.current, {
-      brand: { name: 'Nur Wachid', href: '/' },
-      cta: { label: 'View portfolio →', href: '/' },
+      brand: { name: 'Nur Wachid', href: '#/world' },
+      cta: { label: 'Email me', href: 'mailto:wachid@outlook.com' },
+      extraLinks: [{ label: 'Blog', href: '/blog' }],
       hint: 'scroll to fly through',
       nav: true,
       atmosphere: true,

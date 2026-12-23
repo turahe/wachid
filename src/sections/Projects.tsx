@@ -108,7 +108,7 @@ export default function Projects() {
         </p>
         <h2
           id="projects-heading"
-          className="font-display font-extrabold leading-[0.95] text-token mb-16 tracking-[-0.03em]"
+          className="font-display leading-[0.95] text-token mb-16 tracking-[0.01em]"
           style={{
             fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
           }}
@@ -135,7 +135,7 @@ export default function Projects() {
                 {p.index}
               </span>
               <span
-                className="font-semibold text-lg md:text-2xl leading-none flex-1 transition-colors duration-300 font-display tracking-[-0.02em]"
+                className="text-lg md:text-2xl leading-none flex-1 transition-colors duration-300 font-display tracking-[0.01em]"
                 style={{ color: selected.id === p.id ? colors.text : colors.border }}
               >
                 {p.name}
