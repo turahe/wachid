@@ -34,4 +34,19 @@ describe('App routing', () => {
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
   });
+
+  it('renders the privacy page', async () => {
+    window.history.replaceState(null, '', '/privacy');
+    render(<App />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Theme stored on your device' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Legal' })).toBeInTheDocument();
+  });
+
+  it('renders the policy page', async () => {
+    window.history.replaceState(null, '', '/policy');
+    render(<App />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Policy' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Browsing is not an engagement' })).toBeInTheDocument();
+  });
 });

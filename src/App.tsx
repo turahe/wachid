@@ -4,6 +4,9 @@ import PortfolioWorld from './sections/PortfolioWorld';
 import { ThemeProvider } from './context/ThemeContext';
 import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
+import LegalPage from './pages/LegalPage';
+import { BlogNav } from './components/blog/BlogNav';
+import { SiteFooter } from './components/blog/SiteFooter';
 import { keepWorldHash, parseRoute, type Route } from './router/routes';
 
 export default function App() {
@@ -39,6 +42,8 @@ export default function App() {
       ) : null}
       {route.name === 'blog' ? <BlogPage /> : null}
       {route.name === 'article' ? <BlogDetailPage slug={route.slug} /> : null}
+      {route.name === 'privacy' ? <LegalPage kind="privacy" /> : null}
+      {route.name === 'policy' ? <LegalPage kind="policy" /> : null}
       {route.name === 'missing' ? (
         <div className="blog-shell">
           <SeoHead
@@ -46,6 +51,7 @@ export default function App() {
             description="That page does not exist."
             canonicalPath={window.location.pathname}
           />
+          <BlogNav />
           <main className="blog-missing">
             <h1>Page not found</h1>
             <p>The address does not match a page on this site.</p>
@@ -55,6 +61,7 @@ export default function App() {
               <a href="/blog">Open the blog</a>
             </p>
           </main>
+          <SiteFooter />
         </div>
       ) : null}
     </ThemeProvider>

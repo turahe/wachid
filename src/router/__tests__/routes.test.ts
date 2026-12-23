@@ -10,6 +10,9 @@ describe('parseRoute', () => {
       name: 'article',
       slug: 'the-queue-is-a-design-decision',
     });
+    expect(parseRoute('/privacy')).toEqual({ name: 'privacy' });
+    expect(parseRoute('/privacy/')).toEqual({ name: 'privacy' });
+    expect(parseRoute('/policy')).toEqual({ name: 'policy' });
     expect(parseRoute('/missing')).toEqual({ name: 'missing' });
   });
 });

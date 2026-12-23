@@ -11,6 +11,8 @@ Routing is custom. There is no React Router. `App` reads `window.location.pathna
 | `/` | `{ name: 'world' }` |
 | `/blog` | `{ name: 'blog' }` |
 | `/blog/:slug` | `{ name: 'article', slug }` |
+| `/privacy` | `{ name: 'privacy' }` |
+| `/policy` | `{ name: 'policy' }` |
 | anything else | `{ name: 'missing' }` |
 
 Trailing slashes are stripped. The article slug is URI-decoded.

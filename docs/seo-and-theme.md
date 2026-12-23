@@ -21,11 +21,13 @@ Canonical paths used by the app:
 | World | `/#/world` |
 | Blog listing | `/blog` |
 | Article | `/blog/:slug` |
+| Privacy | `/privacy` |
+| Policy | `/policy` |
 | Missing page | current pathname |
 
 ## Build-time SEO plugin
 
-`vite.seo-plugin.ts` injects crawl tags and writes sitemap/robots output. `vite.config.ts` currently registers `/` and `/blog`. Article URLs are not enumerated at build time.
+`vite.seo-plugin.ts` injects crawl tags and writes sitemap/robots output. `vite.config.ts` currently registers `/`, `/blog`, `/privacy`, and `/policy`. Article URLs are not enumerated at build time.
 
 ## Theme
 

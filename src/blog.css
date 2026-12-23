@@ -56,9 +56,11 @@ html[data-blog='on'] [role='tab'] {
 .blog-nav__brand {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.55rem;
   font-family: var(--font-display);
   font-size: 1.15rem;
+  white-space: nowrap;
 }
 
 .blog-nav__brand img {
@@ -69,6 +71,8 @@ html[data-blog='on'] [role='tab'] {
 
 .blog-nav nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.4rem;
 }
 
@@ -593,6 +597,97 @@ html[data-blog='on'] [role='tab'] {
   font-size: clamp(2rem, 5vw, 3.4rem);
 }
 
+.legal-page {
+  padding: 3.5rem clamp(1.1rem, 4vw, 3.5rem) 4rem;
+}
+
+.legal-page__header {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+}
+
+.legal-page__header h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+}
+
+.legal-page__updated {
+  margin: 0 0 1rem;
+  color: var(--color-text-secondary);
+}
+
+.legal-page__header p:last-child {
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.legal-page__layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 70ch);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.legal-toc p {
+  margin: 0 0 0.6rem;
+  color: var(--color-text-secondary);
+}
+
+.legal-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-toc a {
+  display: block;
+  padding: 0.28rem 0;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.legal-toc a:hover,
+.legal-page .blog-prose a {
+  color: var(--color-system);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  padding: 1.4rem clamp(1.1rem, 4vw, 3.5rem) 2rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.site-footer a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--color-system);
+}
+
 @media (max-width: 860px) {
   .blog-hero__bricks {
     display: none;
@@ -600,11 +695,13 @@ html[data-blog='on'] [role='tab'] {
 
   .blog-featured,
   .blog-grid,
-  .blog-article-layout {
+  .blog-article-layout,
+  .legal-page__layout {
     grid-template-columns: 1fr;
   }
 
-  .blog-toc {
+  .blog-toc,
+  .legal-toc {
     position: static;
   }
 }

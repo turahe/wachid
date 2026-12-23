@@ -54,7 +54,9 @@
 | --- | --- |
 | `src/pages/BlogPage.tsx` | listing |
 | `src/pages/BlogDetailPage.tsx` | article |
-| `src/components/blog/*.tsx` | listing and article pieces |
+| `src/pages/LegalPage.tsx` | privacy and policy pages |
+| `src/pages/legal.ts` | privacy and policy copy |
+| `src/components/blog/*.tsx` | listing, article, nav, and footer pieces |
 | `src/components/SeoHead.tsx` | client head tags |
 
 ## Theme

@@ -33,7 +33,8 @@ Unknown slugs return 404 envelopes, which the client maps to `null`.
 
 | File | Focus |
 | --- | --- |
-| `src/__tests__/App.test.tsx` | world, blog, article, missing routes |
+| `src/__tests__/App.test.tsx` | world, blog, article, privacy, policy, missing routes |
+| `src/pages/__tests__/LegalPage.test.tsx` | privacy and policy pages |
 | `src/pages/__tests__/BlogPage.test.tsx` | listing, search, category, load more, empty |
 | `src/pages/__tests__/BlogDetailPage.test.tsx` | article tools and not-found |
 | `src/blog/__tests__/api.test.ts` | client mapping, search, related, adjacent |
@@ -58,6 +59,7 @@ npm run test:e2e
 | --- | --- |
 | `e2e/home.spec.ts` | world hash, Blog nav link |
 | `e2e/blog.spec.ts` | listing, search/filter/load more, article SEO, 404, history |
+| `e2e/legal.spec.ts` | privacy and policy pages |
 
 E2E hits the live blog API through the Vite proxy. Those specs expect published posts. If the API is empty, listing assertions fail even though the empty-state UI is correct.
 

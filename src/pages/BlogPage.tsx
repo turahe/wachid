@@ -6,6 +6,7 @@ import { BlogFeatured } from '../components/blog/BlogFeatured';
 import { BlogGrid } from '../components/blog/BlogGrid';
 import { BlogHero } from '../components/blog/BlogHero';
 import { BlogNav } from '../components/blog/BlogNav';
+import { SiteFooter } from '../components/blog/SiteFooter';
 import { BlogPagination } from '../components/blog/BlogPagination';
 import { BlogSearch } from '../components/blog/BlogSearch';
 import SeoHead from '../components/SeoHead';
@@ -123,6 +124,7 @@ export default function BlogPage() {
           ) : null}
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

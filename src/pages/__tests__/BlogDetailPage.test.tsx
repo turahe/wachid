@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import BlogDetailPage from '../BlogDetailPage';
 
@@ -12,7 +12,9 @@ describe('BlogDetailPage', () => {
     expect(screen.getByRole('link', { name: 'Back to Blog' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Related articles' })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Previous and next articles' })).toBeInTheDocument();
-    expect(document.title).toBe('The queue is a design decision · Nur Wachid');
+    await waitFor(() => {
+      expect(document.title).toBe('The queue is a design decision · Nur Wachid');
+    });
   });
 
   it('shows a not-found state for an unknown slug', async () => {

@@ -14,6 +14,8 @@ index.html
             ├─ /            → PortfolioWorld (scroll-world)
             ├─ /blog        → BlogPage
             ├─ /blog/:slug  → BlogDetailPage
+            ├─ /privacy     → LegalPage (privacy)
+            ├─ /policy      → LegalPage (policy)
             └─ other        → not-found page
 ```
 
@@ -26,6 +28,8 @@ index.html
 | Portfolio world | `src/sections/PortfolioWorld.tsx` | Static section copy and `/scroll-world` media |
 | Blog listing | `src/pages/BlogPage.tsx` | `listArticles`, `listCategories` |
 | Article | `src/pages/BlogDetailPage.tsx` | `getArticleBySlug`, related, adjacent |
+| Privacy | `src/pages/LegalPage.tsx` | static copy in `src/pages/legal.ts` |
+| Policy | `src/pages/LegalPage.tsx` | static copy in `src/pages/legal.ts` |
 | Missing route | inline in `App.tsx` | none |
 
 ## Layer map

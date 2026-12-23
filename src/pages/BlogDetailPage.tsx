@@ -6,6 +6,7 @@ import { BlogArticleHeader } from '../components/blog/BlogArticleHeader';
 import { BlogArticleNav } from '../components/blog/BlogArticleNav';
 import { BlogLink } from '../components/blog/BlogLink';
 import { BlogNav } from '../components/blog/BlogNav';
+import { SiteFooter } from '../components/blog/SiteFooter';
 import { BlogReadingProgress } from '../components/blog/BlogReadingProgress';
 import { BlogRelatedArticles } from '../components/blog/BlogRelatedArticles';
 import { BlogShare } from '../components/blog/BlogShare';
@@ -56,6 +57,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
         <main className="blog-missing">
           <p>Loading article…</p>
         </main>
+        <SiteFooter />
       </div>
     );
   }
@@ -76,6 +78,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
             Back to Blog
           </BlogLink>
         </main>
+        <SiteFooter />
       </div>
     );
   }
@@ -118,6 +121,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
         </div>
         <BlogRelatedArticles articles={related} />
       </main>
+      <SiteFooter />
     </div>
   );
 }

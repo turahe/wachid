@@ -60,6 +60,8 @@ export default defineConfig(({ mode }) => {
         routes: [
           { path: '/', changefreq: 'monthly', priority: 1.0 },
           { path: '/blog', changefreq: 'weekly', priority: 0.8 },
+          { path: '/privacy', changefreq: 'yearly', priority: 0.3 },
+          { path: '/policy', changefreq: 'yearly', priority: 0.3 },
         ],
       }),
     ],

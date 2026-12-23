@@ -4,6 +4,8 @@ export type Route =
   | { name: 'world' }
   | { name: 'blog' }
   | { name: 'article'; slug: string }
+  | { name: 'privacy' }
+  | { name: 'policy' }
   | { name: 'missing' };
 
 export function parseRoute(pathname = window.location.pathname): Route {
@@ -11,6 +13,8 @@ export function parseRoute(pathname = window.location.pathname): Route {
   if (path === '/blog') return { name: 'blog' };
   const article = path.match(/^\/blog\/([^/]+)$/);
   if (article) return { name: 'article', slug: decodeURIComponent(article[1]) };
+  if (path === '/privacy') return { name: 'privacy' };
+  if (path === '/policy') return { name: 'policy' };
   if (path === '/') return { name: 'world' };
   return { name: 'missing' };
 }

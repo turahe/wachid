@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js and npm
+- Node.js 27 (`v27.0.0-alpha.0.4.0`, pinned in `.nvmrc`) and npm
 - The homepage Vite server on port `8443` by default
 - The blog API on `http://127.0.0.1:8080` if you want live posts
 
@@ -59,4 +59,4 @@ Only published posts appear on `/blog`. An empty API produces the empty listing 
 
 ## Production hosting notes
 
-Blog routes are History API paths. The static host must serve `index.html` for `/blog` and `/blog/:slug`. The sitemap currently lists `/` and `/blog` only; article URLs are not generated at build time because posts live in the API.
+Blog and legal routes are History API paths. The static host must serve `index.html` for `/blog`, `/blog/:slug`, `/privacy`, and `/policy`. The sitemap lists `/`, `/blog`, `/privacy`, and `/policy`; article URLs are not generated at build time because posts live in the API.

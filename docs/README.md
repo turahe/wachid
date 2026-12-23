@@ -21,6 +21,8 @@ This directory documents the Nur Wachid homepage: a React + Vite single-page app
 - `/` is the portfolio world. The URL is kept at `/#/world`.
 - `/blog` lists published posts from the blog API.
 - `/blog/:slug` renders one published post.
+- `/privacy` is the privacy page.
+- `/policy` is the site policy page.
 - Any other path shows a not-found page.
 
 The browser talks to the blog API at `/api/v1`. In development and preview, Vite proxies `/api` to `http://127.0.0.1:8080`.
