@@ -1,19 +1,11 @@
-html[data-blog='on'],
-html[data-blog='on'] * {
-  cursor: auto !important;
-}
-
-html[data-blog='on'] a,
-html[data-blog='on'] button,
-html[data-blog='on'] input,
-html[data-blog='on'] [role='tab'] {
-  cursor: pointer !important;
-}
-
 .blog-shell {
   min-height: 100vh;
   background:
-    radial-gradient(80% 50% at 80% -10%, color-mix(in srgb, var(--color-system) 16%, transparent), transparent 60%),
+    radial-gradient(
+      80% 50% at 80% -10%,
+      color-mix(in srgb, var(--color-system) 16%, transparent),
+      transparent 60%
+    ),
     var(--color-bg);
   color: var(--color-text);
 }
@@ -227,7 +219,9 @@ html[data-blog='on'] [role='tab'] {
   overflow: hidden;
   border-radius: 18px;
   transform-style: preserve-3d;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .blog-featured__media img,
@@ -483,11 +477,21 @@ html[data-blog='on'] [role='tab'] {
   scroll-margin-top: 5.5rem;
 }
 
-.blog-prose h2 { font-size: 1.8rem; }
-.blog-prose h3 { font-size: 1.45rem; }
-.blog-prose h4 { font-size: 1.25rem; }
-.blog-prose h5 { font-size: 1.1rem; }
-.blog-prose h6 { font-size: 1rem; }
+.blog-prose h2 {
+  font-size: 1.8rem;
+}
+.blog-prose h3 {
+  font-size: 1.45rem;
+}
+.blog-prose h4 {
+  font-size: 1.25rem;
+}
+.blog-prose h5 {
+  font-size: 1.1rem;
+}
+.blog-prose h6 {
+  font-size: 1rem;
+}
 
 .blog-prose p,
 .blog-prose li {

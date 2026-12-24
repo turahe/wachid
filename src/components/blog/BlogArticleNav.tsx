@@ -1,5 +1,5 @@
-import type { Article } from '../../blog/types';
-import { BlogLink } from './BlogLink';
+import type { Article } from "../../blog/types";
+import { BlogLink } from "./BlogLink";
 
 export function BlogArticleNav({
   previous,

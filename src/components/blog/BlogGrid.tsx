@@ -1,9 +1,9 @@
-import type { Article } from '../../blog/types';
-import { BlogCard } from './BlogCard';
+import type { Article } from "../../blog/types";
+import { BlogCard } from "./BlogCard";
 
 export function BlogGrid({
   articles,
-  emptyLabel = 'No articles match that search. Try another word or category.',
+  emptyLabel = "No articles match that search. Try another word or category.",
 }: {
   articles: Article[];
   emptyLabel?: string;

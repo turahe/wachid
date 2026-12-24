@@ -1,11 +1,11 @@
-import type { ArticleBlock } from '../../blog/types';
+import type { ArticleBlock } from "../../blog/types";
 
 function Heading({
   as: Tag,
   id,
   text,
 }: {
-  as: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  as: "h2" | "h3" | "h4" | "h5" | "h6";
   id: string;
   text: string;
 }) {
@@ -17,15 +17,15 @@ export function BlogArticleContent({ content }: { content: ArticleBlock[] }) {
     <div className="blog-prose">
       {content.map((block, index) => {
         switch (block.type) {
-          case 'h2':
-          case 'h3':
-          case 'h4':
-          case 'h5':
-          case 'h6':
+          case "h2":
+          case "h3":
+          case "h4":
+          case "h5":
+          case "h6":
             return <Heading key={block.id} as={block.type} id={block.id} text={block.text} />;
-          case 'p':
+          case "p":
             return <p key={index}>{block.text}</p>;
-          case 'ul':
+          case "ul":
             return (
               <ul key={index}>
                 {block.items.map((item) => (
@@ -33,7 +33,7 @@ export function BlogArticleContent({ content }: { content: ArticleBlock[] }) {
                 ))}
               </ul>
             );
-          case 'ol':
+          case "ol":
             return (
               <ol key={index}>
                 {block.items.map((item) => (
@@ -41,20 +41,20 @@ export function BlogArticleContent({ content }: { content: ArticleBlock[] }) {
                 ))}
               </ol>
             );
-          case 'blockquote':
+          case "blockquote":
             return (
               <blockquote key={index}>
                 <p>{block.text}</p>
                 {block.cite ? <cite>{block.cite}</cite> : null}
               </blockquote>
             );
-          case 'code':
+          case "code":
             return (
               <pre key={index}>
                 <code data-language={block.language}>{block.code}</code>
               </pre>
             );
-          case 'table':
+          case "table":
             return (
               <div key={index} className="blog-table-wrap">
                 <table>
@@ -70,7 +70,7 @@ export function BlogArticleContent({ content }: { content: ArticleBlock[] }) {
                   </thead>
                   <tbody>
                     {block.rows.map((row) => (
-                      <tr key={row.join('-')}>
+                      <tr key={row.join("-")}>
                         {row.map((cell) => (
                           <td key={cell}>{cell}</td>
                         ))}
@@ -80,14 +80,14 @@ export function BlogArticleContent({ content }: { content: ArticleBlock[] }) {
                 </table>
               </div>
             );
-          case 'image':
+          case "image":
             return (
               <figure key={index}>
                 <img src={block.src} alt={block.alt} />
                 {block.caption ? <figcaption>{block.caption}</figcaption> : null}
               </figure>
             );
-          case 'embed':
+          case "embed":
             return (
               <figure key={index} className="blog-embed">
                 <video controls preload="metadata" playsInline>

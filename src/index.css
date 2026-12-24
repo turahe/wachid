@@ -1,72 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Titan+One&display=swap');
-@import 'tailwindcss';
-@import './blog.css';
+@import "tailwindcss";
+@import "./blog.css";
 
 @theme {
-  --font-display: 'Titan One', sans-serif;
-  --font-body: 'Fredoka', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: var(--font-titan), sans-serif;
+  --font-body: var(--font-fredoka), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
 
   /* Design system tokens */
   --color-bg: #050505;
-  --color-surface: #0B0B0B;
+  --color-surface: #0b0b0b;
   --color-elevated: #111111;
-  --color-text: #F5F5F5;
-  --color-text-secondary: #8A8A8A;
-  --color-muted: #4A4A4A;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #8a8a8a;
+  --color-muted: #4a4a4a;
   --color-border: #202020;
 
   /* Semantic accents */
-  --color-system: #00C8E8;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
-  --color-success: #22C55E;
-  --color-ai: #8B5CF6;
+  --color-system: #00c8e8;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-success: #22c55e;
+  --color-ai: #8b5cf6;
 }
 
 /* Dark theme (default) */
 :root,
-[data-theme='dark'] {
+[data-theme="dark"] {
   --color-bg: #050505;
-  --color-surface: #0B0B0B;
+  --color-surface: #0b0b0b;
   --color-elevated: #111111;
-  --color-text: #F5F5F5;
-  --color-text-secondary: #8A8A8A;
-  --color-muted: #4A4A4A;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #8a8a8a;
+  --color-muted: #4a4a4a;
   --color-border: #202020;
-  --color-system: #00C8E8;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
-  --color-success: #22C55E;
-  --color-ai: #8B5CF6;
-  
+  --color-system: #00c8e8;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-success: #22c55e;
+  --color-ai: #8b5cf6;
+
   /* Scrollbar */
   --scrollbar-thumb: #202020;
-  --scrollbar-thumb-hover: #00C8E888;
+  --scrollbar-thumb-hover: #00c8e888;
 }
 
 /* Light theme — maintains cinematic + technical aesthetic */
-[data-theme='light'],
+[data-theme="light"],
 .light {
-  --color-bg: #F8F8F8;
-  --color-surface: #F0F0F0;
-  --color-elevated: #E8E8E8;
-  --color-text: #1A1A1A;
-  --color-text-secondary: #5A5A5A;
-  --color-muted: #A0A0A0;
-  --color-border: #D8D8D8;
-  --color-system: #00A8D8;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
-  --color-success: #22C55E;
-  --color-ai: #8B5CF6;
-  
+  --color-bg: #f8f8f8;
+  --color-surface: #f0f0f0;
+  --color-elevated: #e8e8e8;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #5a5a5a;
+  --color-muted: #a0a0a0;
+  --color-border: #d8d8d8;
+  --color-system: #00a8d8;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-success: #22c55e;
+  --color-ai: #8b5cf6;
+
   /* Scrollbar */
-  --scrollbar-thumb: #C0C0C0;
-  --scrollbar-thumb-hover: #00A8D888;
+  --scrollbar-thumb: #c0c0c0;
+  --scrollbar-thumb-hover: #00a8d888;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -79,28 +80,29 @@ body {
   padding: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: 'Fredoka', sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-/* Custom cursor — hide native on desktop */
-@media (pointer: fine) {
-  *, *::before, *::after {
-    cursor: none !important;
-  }
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 2px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 1px; transition: background 0.3s ease; }
-::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+::-webkit-scrollbar {
+  width: 2px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 1px;
+  transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
 
 /* Selection */
 ::selection {
@@ -111,322 +113,25 @@ body {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* =========================================================
- * Utility layer (replaces inline `style={{…}}` attributes
- * that came from Figma-style handoff workflows).
- * Components use these semantic classes / Tailwind utilities
- * instead of ad-hoc inline style blocks.
- * ========================================================= */
-
 @layer utilities {
-  /* Background + surface colors */
-  .bg-token-bg { background: var(--color-bg); }
-  .bg-token-text { background: var(--color-text); }
-  .bg-token-surface { background: var(--color-surface); }
-  .bg-token-elevated { background: var(--color-elevated); }
-  .bg-token-system-8 { background: color-mix(in srgb, var(--color-system) 8%, transparent); }
-  .bg-token-success-8 { background: color-mix(in srgb, var(--color-success) 8%, transparent); }
-  .bg-token-error-8 { background: color-mix(in srgb, var(--color-error) 8%, transparent); }
-
-  /* Foreground / text colors */
-  .text-token { color: var(--color-text); }
-  .text-token-bg { color: var(--color-bg); }
-  .text-token-secondary { color: var(--color-text-secondary); }
-  .text-token-muted { color: var(--color-muted); }
-  .text-token-system { color: var(--color-system); }
-  .text-token-warning { color: var(--color-warning); }
-  .text-token-error { color: var(--color-error); }
-  .text-token-success { color: var(--color-success); }
-  .text-token-ai { color: var(--color-ai); }
-
-  /* Borders */
-  .border-token { border-color: var(--color-border); }
-  .border-token-elevated { border-color: var(--color-elevated); }
-  .border-token-system-20 { border-color: color-mix(in srgb, var(--color-system) 20%, transparent); }
-  .border-token-success-20 { border-color: color-mix(in srgb, var(--color-success) 20%, transparent); }
-  .border-token-error-20 { border-color: color-mix(in srgb, var(--color-error) 20%, transparent); }
-  .border-t-token { border-top: 1px solid var(--color-border); }
-  .border-b-token { border-bottom: 1px solid var(--color-border); }
-  .border-l-token { border-left: 1px solid var(--color-border); }
-  .border-r-token { border-right: 1px solid var(--color-border); }
-
-  /* Typography families (matches DESIGN.md) */
   .font-display {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: 0.01em;
   }
-  .font-body { font-family: var(--font-body); }
-  .font-mono { font-family: var(--font-mono); }
-
-  /* DESIGN.md tracking/overrides */
-  .eyebrow {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-size: 0.75rem;
-    color: var(--color-muted);
-  }
-  .eyebrow-tight {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-size: 0.625rem;
-    color: var(--color-muted);
-  }
-  .code-block {
-    font-family: var(--font-mono);
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-  }
-  .display-heading {
-    font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: 0.01em;
-    font-size: clamp(2.5rem, 7vw, 6rem);
-  }
-  .section-heading {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: 1;
-    font-size: clamp(2rem, 5vw, 4rem);
-  }
-  .body-copy {
+  .font-body {
     font-family: var(--font-body);
-    color: var(--color-text-secondary);
-    font-weight: 400;
-    line-height: 1.7;
   }
-
-  /* Brick-world stage: fixed canvas behind the existing homepage chapters */
-  .lego-world {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  html[data-lego-world='on'] .lego-stage main > section {
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-bg) 90%, transparent) 0%,
-      color-mix(in srgb, var(--color-bg) 62%, transparent) 46%,
-      color-mix(in srgb, var(--color-bg) 28%, transparent) 100%
-    );
-  }
-
-  html[data-lego-world='on'] .hero-vignette {
-    opacity: 0.35;
-  }
-
-  html[data-lego-world='on'] .hero-left-fade {
-    background: linear-gradient(
-      to right,
-      color-mix(in srgb, var(--color-bg) 88%, transparent) 0%,
-      color-mix(in srgb, var(--color-bg) 40%, transparent) 42%,
-      transparent 78%
-    ) !important;
-  }
-
-  html[data-lego-world='on'] .hero-bottom-fade {
-    opacity: 0.45;
-  }
-
-  html[data-lego-world='on'] .nav-scrolled {
-    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  }
-
-  @media (max-width: 767px) {
-    html[data-lego-world='on'] .lego-stage main > section {
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-bg) 78%, transparent) 0%,
-        color-mix(in srgb, var(--color-bg) 88%, transparent) 100%
-      );
-    }
-  }
-
-  /* Semantic transition token for theme swaps */
-  .transition-theme {
-    transition:
-      background-color 0.3s ease,
-      border-color 0.3s ease,
-      color 0.3s ease,
-      fill 0.3s ease,
-      stroke 0.3s ease;
-  }
-  .transition-theme-slow {
-    transition:
-      background-color 0.4s ease,
-      border-color 0.4s ease,
-      color 0.4s ease,
-      transform 0.4s ease,
-      opacity 0.4s ease;
-  }
-
-  /* Semantic badges (Problems status chips, etc.) */
-  .badge-error {
-    font-family: var(--font-display);
-    color: var(--color-error);
-    background: color-mix(in srgb, var(--color-error) 7%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-error) 20%, transparent);
-    padding: 0.25rem 0.625rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    line-height: 1;
-  }
-  .badge-success {
-    font-family: var(--font-display);
-    color: var(--color-success);
-    background: color-mix(in srgb, var(--color-success) 7%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-success) 20%, transparent);
-    padding: 0.25rem 0.625rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    line-height: 1;
-  }
-
-  /* Progress bar base */
-  .progress-track {
-    width: 100%;
-    height: 1px;
-    background: var(--color-elevated);
-    position: relative;
-    overflow: hidden;
-  }
-  .progress-fill {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    transform-origin: left center;
-  }
-
-  /* Nav scrolled state — translucent surface + backdrop blur */
-  .nav-scrolled {
-    background: color-mix(in srgb, var(--color-bg) 95%, transparent);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  /* ThemeToggle button surface */
-  .bg-token-toggle {
-    background: var(--color-elevated);
-  }
-
-  /* =========================================================================
-   * Custom cursor — all state variants driven by data attribute.
-   * Only the runtime translate(x,y) is set inline (per frame).
-   * ========================================================================= */
-  .cursor-base {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    opacity: 0;
-  }
-  .cursor-base.visible {
-    opacity: 1;
-  }
-
-  .cursor-dot {
-    z-index: 9999;
-    transition:
-      opacity 0.3s,
-      width 0.2s,
-      height 0.2s,
-      background 0.2s,
-      border-radius 0.2s;
-    border-radius: 9999px;
-  }
-
-  .cursor-ring {
-    z-index: 9998;
-    transition:
-      opacity 0.3s,
-      width 0.25s,
-      height 0.25s,
-      border-color 0.25s,
-      border-radius 0.25s,
-      opacity 0.25s,
-      transform 0.25s;
-  }
-
-  /* Default state */
-  [data-cursor-state='default'] .cursor-dot {
-    width: 4px;
-    height: 4px;
-    background: var(--color-text);
-  }
-  [data-cursor-state='default'] .cursor-ring {
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--color-muted);
-    border-radius: 9999px;
-  }
-
-  /* Interactive state */
-  [data-cursor-state='interactive'] .cursor-dot {
-    width: 4px;
-    height: 4px;
-    background: var(--color-system);
-  }
-  [data-cursor-state='interactive'] .cursor-ring {
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--color-system);
-    border-radius: 9999px;
-    opacity: 0.6;
-  }
-
-  /* Architecture-node state */
-  [data-cursor-state='architecture-node'] .cursor-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--color-ai);
-  }
-  [data-cursor-state='architecture-node'] .cursor-ring {
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--color-ai);
-    border-radius: 2px;
-    opacity: 0.5;
-    /* rotate handled via inline transform override */
-  }
-
-  /* Project state */
-  [data-cursor-state='project'] .cursor-dot {
-    width: 4px;
-    height: 4px;
-    background: var(--color-text);
-  }
-  [data-cursor-state='project'] .cursor-ring {
-    width: 56px;
-    height: 20px;
-    border: 1px solid var(--color-text-secondary);
-    border-radius: 1px;
-    opacity: 0.4;
-  }
-
-  /* External-link state */
-  [data-cursor-state='external-link'] .cursor-dot {
-    width: 4px;
-    height: 4px;
-    background: var(--color-system);
-  }
-  [data-cursor-state='external-link'] .cursor-ring {
-    width: 36px;
-    height: 36px;
-    border: 1px solid color-mix(in srgb, var(--color-system) 27%, transparent);
-    border-radius: 9999px;
+  .font-mono {
+    font-family: var(--font-mono);
   }
 }

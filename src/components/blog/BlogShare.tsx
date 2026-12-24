@@ -1,14 +1,20 @@
-import { useState } from 'react';
+"use client";
+
+import { useEffect, useState } from "react";
 
 export function BlogShare({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
-  const url = typeof window === 'undefined' ? '' : window.location.href;
+  const [url, setUrl] = useState("");
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
 
+  useEffect(() => {
+    setUrl(window.location.href);
+  }, []);
+
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(url || window.location.href);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -34,7 +40,7 @@ export function BlogShare({ title }: { title: string }) {
         Share on LinkedIn
       </a>
       <button type="button" onClick={copy}>
-        {copied ? 'Link copied' : 'Copy link'}
+        {copied ? "Link copied" : "Copy link"}
       </button>
     </div>
   );

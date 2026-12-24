@@ -1,5 +1,5 @@
-import type { Article } from '../../blog/types';
-import { BlogCard } from './BlogCard';
+import type { Article } from "../../blog/types";
+import { BlogCard } from "./BlogCard";
 
 export function BlogRelatedArticles({ articles }: { articles: Article[] }) {
   if (articles.length === 0) return null;

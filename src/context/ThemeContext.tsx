@@ -1,5 +1,7 @@
-import React, { createContext, useEffect, useState, ReactNode } from 'react';
-import { getInitialTheme, setThemeInStorage, applyThemeToDOM, type Theme } from './themeUtils';
+"use client";
+
+import React, { createContext, useEffect, useState, ReactNode } from "react";
+import { getInitialTheme, setThemeInStorage, applyThemeToDOM, type Theme } from "./themeUtils";
 
 interface ThemeContextType {
   theme: Theme;
@@ -35,7 +37,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   };
 
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
   return (

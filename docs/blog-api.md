@@ -4,20 +4,22 @@ The homepage talks to the public Go blog API. Client code lives in `src/blog/`.
 
 ## Modules
 
-| File | Responsibility |
-| --- | --- |
-| `client.ts` | `fetch`, envelope parsing, `BlogApiError` |
-| `api.ts` | listing, detail, categories, related, adjacent |
-| `mapPost.ts` | API post → `Article` |
-| `markdown.ts` | markdown → `ArticleBlock[]`, reading time |
-| `format.ts` | date and reading-time labels |
-| `types.ts` | view model |
+| File                | Responsibility                                    |
+| ------------------- | ------------------------------------------------- |
+| `client.ts`         | `fetch`, envelope parsing, `BlogApiError`         |
+| `api.ts`            | listing, detail, categories, related, adjacent    |
+| `server.ts`         | React `cache()` wrappers used by App Router pages |
+| `filterArticles.ts` | browser listing search and category filter        |
+| `mapPost.ts`        | API post → `Article`                              |
+| `markdown.ts`       | markdown → `ArticleBlock[]`, reading time         |
+| `format.ts`         | date and reading-time labels                      |
+| `types.ts`          | view model                                        |
 
 ## Base URL
 
 Default: `/api/v1`.
 
-Override with `VITE_BLOG_API_URL` when the API is on another origin. Local Vite already proxies `/api`.
+Override the browser base with `NEXT_PUBLIC_BLOG_API_URL` when the API is on another origin. Server renders use `BLOG_API_URL` or `BLOG_API_ORIGIN`. Local Next.js already rewrites `/api`.
 
 ## Envelope
 
@@ -40,18 +42,18 @@ Errors use `{ ok: false, error: { code, message } }`. The client throws `BlogApi
 
 ## Endpoints used
 
-| Call | Purpose |
-| --- | --- |
-| `GET /posts?page&perPage&q&categoryId` | Published list or full-text search |
-| `GET /posts/:slug` | One published post |
-| `GET /posts/:slug/seo-meta` | Rendered SEO title and description |
-| `GET /categories` | `{ items: [...] }` in nest order |
-| `GET /users/:id` | Public author profile |
+| Call                                          | Purpose                                     |
+| --------------------------------------------- | ------------------------------------------- |
+| `GET /posts?page&perPage&q&categoryId`        | Published list or full-text search          |
+| `GET /posts/:slug`                            | One published post                          |
+| `GET /posts/:slug/seo-meta`                   | Rendered SEO title and description          |
+| `GET /categories`                             | `{ items: [...] }` in nest order            |
+| `GET /users/:id`                              | Public author profile                       |
 | `GET /media/:id/transform?w=1200&format=webp` | Cover image when `coverImageMediaId` is set |
 
 List requests use `perPage=100` and follow `lastPage` until every matching post is loaded. The listing page then paginates in the browser.
 
-Category tabs show names. The client maps the selected name to `categoryId` before calling `/posts`.
+The listing route loads every published post on the server. Category tabs and search then filter that list in the browser. `listArticles({ search, category })` still maps a category name to `categoryId` when a caller asks the API directly.
 
 ## Mapping rules
 
@@ -81,4 +83,4 @@ If the public profile is private or missing, the author falls back to Nur Wachid
 - Public list and detail payloads currently omit tags. JSON-LD tags are empty unless a future API response includes them.
 - The API has no featured flag. The newest published post is treated as featured.
 - Cover images need a ready media asset. Posts without `coverImageMediaId` use local stills.
-- Search is the API `q` parameter, not a client-side scan of the mock fixtures.
+- Listing search scans the articles already rendered for that page. Direct `listArticles({ search })` calls still use the API `q` parameter.

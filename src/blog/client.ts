@@ -3,7 +3,7 @@ export class BlogApiError extends Error {
 
   constructor(message: string, status: number) {
     super(message);
-    this.name = 'BlogApiError';
+    this.name = "BlogApiError";
     this.status = status;
   }
 }
@@ -76,35 +76,75 @@ export interface PaginatedPosts {
   total: number;
 }
 
-const DEFAULT_BASE = '/api/v1';
+const DEFAULT_BASE = "/api/v1";
+
+function trimSlash(value: string): string {
+  return value.replace(/\/$/, "");
+}
+
+export function blogPublicApiBase(): string {
+  const configured = process.env.NEXT_PUBLIC_BLOG_API_URL?.trim();
+  return trimSlash(configured && configured.length > 0 ? configured : DEFAULT_BASE);
+}
 
 export function blogApiBase(): string {
-  const configured = import.meta.env.VITE_BLOG_API_URL?.trim();
-  return (configured && configured.length > 0 ? configured : DEFAULT_BASE).replace(/\/$/, '');
+  if (typeof window !== "undefined") {
+    return blogPublicApiBase();
+  }
+
+  const serverConfigured = process.env.BLOG_API_URL?.trim();
+  if (serverConfigured) return trimSlash(serverConfigured);
+
+  const publicConfigured = process.env.NEXT_PUBLIC_BLOG_API_URL?.trim();
+  if (publicConfigured?.startsWith("http")) return trimSlash(publicConfigured);
+
+  const origin = trimSlash(process.env.BLOG_API_ORIGIN || "http://127.0.0.1:8080");
+  return `${origin}/api/v1`;
+}
+
+function requestUrl(path: string, query?: Record<string, string | number | undefined>): URL {
+  const joined = `${blogApiBase()}${path}`;
+  const url = /^https?:\/\//.test(joined)
+    ? new URL(joined)
+    : new URL(joined, typeof window === "undefined" ? "http://localhost" : window.location.origin);
+
+  if (query) {
+    for (const [key, value] of Object.entries(query)) {
+      if (value === undefined || value === "") continue;
+      url.searchParams.set(key, String(value));
+    }
+  }
+
+  return url;
 }
 
 function errorMessage(body: ApiEnvelope<unknown> | null, fallback: string): string {
   return body?.error?.message?.trim() || fallback;
 }
 
-export async function apiGet<T>(path: string, query?: Record<string, string | number | undefined>): Promise<{
+type BlogFetchInit = RequestInit & {
+  next?: { revalidate?: number | false };
+};
+
+export async function apiGet<T>(
+  path: string,
+  query?: Record<string, string | number | undefined>,
+): Promise<{
   data: T;
   envelope: ApiEnvelope<T>;
   status: number;
 }> {
-  const url = new URL(`${blogApiBase()}${path}`, typeof window === 'undefined' ? 'http://localhost' : window.location.origin);
-  if (query) {
-    for (const [key, value] of Object.entries(query)) {
-      if (value === undefined || value === '') continue;
-      url.searchParams.set(key, String(value));
-    }
-  }
+  const url = requestUrl(path, query);
+  const init: BlogFetchInit =
+    typeof window === "undefined"
+      ? { headers: { Accept: "application/json" }, next: { revalidate: 60 } }
+      : { headers: { Accept: "application/json" }, cache: "no-store" };
 
   let response: Response;
   try {
-    response = await fetch(url, { headers: { Accept: 'application/json' } });
+    response = await fetch(url, init);
   } catch {
-    throw new BlogApiError('Could not reach the blog API.', 0);
+    throw new BlogApiError("Could not reach the blog API.", 0);
   }
 
   let body: ApiEnvelope<T> | null = null;
@@ -115,11 +155,14 @@ export async function apiGet<T>(path: string, query?: Record<string, string | nu
   }
 
   if (response.status === 404) {
-    throw new BlogApiError(errorMessage(body, 'Not found'), 404);
+    throw new BlogApiError(errorMessage(body, "Not found"), 404);
   }
 
   if (!response.ok || body?.ok === false || body?.data === undefined) {
-    throw new BlogApiError(errorMessage(body, 'The blog API request failed.'), response.status || 500);
+    throw new BlogApiError(
+      errorMessage(body, "The blog API request failed."),
+      response.status || 500,
+    );
   }
 
   return { data: body.data, envelope: body, status: response.status };

@@ -2,41 +2,37 @@
 
 ## Document head
 
-`index.html` ships default title, description, Open Graph, Twitter, and icon tags.
+`app/layout.tsx` ships default title, description, Open Graph, Twitter, and icon tags. Fonts are loaded with `next/font/google` and exposed as CSS variables.
 
-`SeoHead` then updates those tags on the client:
+Each route then exports metadata:
 
-- `document.title`
-- description, keywords, canonical
+- title and description
+- canonical URL
 - Open Graph and Twitter cards
-- article published/modified/author tags when `ogType` is `article`
-- JSON-LD for Person, and BlogPosting on article pages
+- article published/modified/author tags on article pages
 
-`setMeta` updates every matching tag, so a plugin-injected `og:type=website` cannot remain beside `article`.
+`JsonLd` writes Person, WebSite, BreadcrumbList, and Article structured data into the server HTML.
 
 Canonical paths used by the app:
 
-| Page | Canonical |
-| --- | --- |
-| World | `/#/world` |
-| Blog listing | `/blog` |
-| Article | `/blog/:slug` |
-| Privacy | `/privacy` |
-| Policy | `/policy` |
-| Missing page | current pathname |
+| Page         | Canonical     |
+| ------------ | ------------- |
+| World        | `/#/world`    |
+| Blog listing | `/blog`       |
+| Article      | `/blog/:slug` |
+| Privacy      | `/privacy`    |
+| Policy       | `/policy`     |
 
-## Build-time SEO plugin
+## Sitemap and robots
 
-`vite.seo-plugin.ts` injects crawl tags and writes sitemap/robots output. `vite.config.ts` currently registers `/`, `/blog`, `/privacy`, and `/policy`. Article URLs are not enumerated at build time.
+`app/sitemap.ts` lists `/`, `/blog`, published articles, `/privacy`, and `/policy`. `app/robots.ts` points crawlers at that sitemap.
 
 ## Theme
 
-`ThemeProvider` wraps the app.
+`ThemeProvider` wraps the app. A boot script in `app/layout.tsx` applies the stored or system theme before paint.
 
 1. Initial theme is `localStorage.theme` if it is `light` or `dark`, otherwise the system preference.
 2. `applyThemeToDOM` sets `data-theme` and toggles the `dark` class on `<html>`.
 3. After mount, theme changes are written back to `localStorage`.
 
-`src/index.css` defines dark tokens by default and a light override under `[data-theme='light']`.
-
-`ThemeToggle` exists, but the live world and blog nav do not currently render it. Theme still applies from storage or system preference.
+`src/index.css` defines dark tokens by default and a light override under `[data-theme='light']`. Theme applies from storage or system preference.

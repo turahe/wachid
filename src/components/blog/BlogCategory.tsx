@@ -13,7 +13,7 @@ export function BlogCategory({ categories, active, onChange }: BlogCategoryProps
           type="button"
           role="tab"
           aria-selected={active === category}
-          className={`blog-category ${active === category ? 'is-active' : ''}`}
+          className={`blog-category ${active === category ? "is-active" : ""}`}
           onClick={() => onChange(category)}
         >
           {category}

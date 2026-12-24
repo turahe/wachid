@@ -12,7 +12,7 @@ video render chains once the external CLIs are authenticated.
 ```bash
 # From the repo root
 npm run dev
-# Visit http://localhost:8443/#/world
+# Visit http://localhost:3000/#/world
 # Expected: page loads, top nav dots appear, 7 "sections" of empty dark canvas
 # are reachable by scrolling. Copy (eyebrow / title / body / tags) overlays fade
 # in/out per scene. Because no real stills or MP4s are present yet, each scene

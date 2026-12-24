@@ -1,22 +1,22 @@
-import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react';
-import { isModifiedClick, navigate } from '../../router/navigation';
+import Link from "next/link";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 
 interface BlogLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   children: ReactNode;
 }
 
-export function BlogLink({ href, children, onClick, ...rest }: BlogLinkProps) {
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    onClick?.(event);
-    if (event.defaultPrevented || isModifiedClick(event)) return;
-    if (!href.startsWith('/')) return;
-    event.preventDefault();
-    navigate(href);
-  };
+export function BlogLink({ href, children, ...rest }: BlogLinkProps) {
+  if (href.startsWith("/") || href.startsWith("#")) {
+    return (
+      <Link href={href} {...rest}>
+        {children}
+      </Link>
+    );
+  }
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a href={href} {...rest}>
       {children}
     </a>
   );

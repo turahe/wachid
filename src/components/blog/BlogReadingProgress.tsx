@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+"use client";
+
+import { useEffect, useState } from "react";
 
 export function BlogReadingProgress() {
   const [progress, setProgress] = useState(0);
@@ -9,8 +11,8 @@ export function BlogReadingProgress() {
       setProgress(max <= 0 ? 0 : Math.min(1, window.scrollY / max));
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (

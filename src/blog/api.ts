@@ -7,9 +7,9 @@ import {
   type ApiPublicProfile,
   type ApiSeoMeta,
   type PaginatedPosts,
-} from './client';
-import { authorFromProfile, mapPostToArticle } from './mapPost';
-import type { Article, ArticleQuery } from './types';
+} from "./client";
+import { authorFromProfile, mapPostToArticle } from "./mapPost";
+import type { Article, ArticleQuery } from "./types";
 
 const PAGE_SIZE = 100;
 
@@ -18,7 +18,9 @@ const authorCache = new Map<string, Promise<ApiPublicProfile | null>>();
 
 async function loadCategories(): Promise<ApiCategory[]> {
   if (!categoriesCache) {
-    categoriesCache = apiGet<{ items: ApiCategory[] }>('/categories').then((result) => result.data.items ?? []);
+    categoriesCache = apiGet<{ items: ApiCategory[] }>("/categories").then(
+      (result) => result.data.items ?? [],
+    );
   }
   return categoriesCache;
 }
@@ -36,7 +38,7 @@ async function fetchPostPage(query: {
   search?: string;
   categoryId?: string;
 }): Promise<PaginatedPosts> {
-  const result = await apiGet<ApiPost[]>('/posts', {
+  const result = await apiGet<ApiPost[]>("/posts", {
     page: query.page,
     perPage: PAGE_SIZE,
     q: query.search,
@@ -50,7 +52,9 @@ async function fetchPostPage(query: {
   };
 }
 
-async function fetchAllPosts(query: { search?: string; categoryId?: string } = {}): Promise<ApiPost[]> {
+async function fetchAllPosts(
+  query: { search?: string; categoryId?: string } = {},
+): Promise<ApiPost[]> {
   const first = await fetchPostPage({ page: 1, ...query });
   const posts = [...first.items];
   for (let page = 2; page <= first.lastPage; page += 1) {
@@ -79,13 +83,15 @@ async function mapPosts(posts: ApiPost[], featuredSlug?: string): Promise<Articl
 }
 
 export async function listArticles(query: ArticleQuery = {}): Promise<Article[]> {
-  const search = query.search?.trim() ?? '';
-  const category = query.category?.trim() ?? '';
+  const search = query.search?.trim() ?? "";
+  const category = query.category?.trim() ?? "";
   const categories = await loadCategories();
   const categoryId =
-    category && category !== 'All' ? categories.find((item) => item.name === category)?.id : undefined;
+    category && category !== "All"
+      ? categories.find((item) => item.name === category)?.id
+      : undefined;
 
-  if (category && category !== 'All' && !categoryId) return [];
+  if (category && category !== "All" && !categoryId) return [];
 
   const posts = await fetchAllPosts({
     search: search || undefined,
@@ -116,7 +122,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 
 export async function listCategories(): Promise<string[]> {
   const categories = await loadCategories();
-  return ['All', ...categories.map((category) => category.name)];
+  return ["All", ...categories.map((category) => category.name)];
 }
 
 export async function getAdjacentArticles(slug: string): Promise<{

@@ -1,4 +1,4 @@
-import { BlogLink } from './BlogLink';
+import { BlogLink } from "./BlogLink";
 
 export function SiteFooter() {
   return (

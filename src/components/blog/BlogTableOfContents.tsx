@@ -1,9 +1,9 @@
-import type { ArticleBlock } from '../../blog/types';
+import type { ArticleBlock } from "../../blog/types";
 
 export function BlogTableOfContents({ content }: { content: ArticleBlock[] }) {
   const headings = content.filter(
-    (block): block is Extract<ArticleBlock, { type: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' }> =>
-      block.type === 'h2' || block.type === 'h3',
+    (block): block is Extract<ArticleBlock, { type: "h2" | "h3" | "h4" | "h5" | "h6" }> =>
+      block.type === "h2" || block.type === "h3",
   );
 
   if (headings.length < 2) return null;
@@ -13,7 +13,7 @@ export function BlogTableOfContents({ content }: { content: ArticleBlock[] }) {
       <p>On this page</p>
       <ol>
         {headings.map((heading) => (
-          <li key={heading.id} className={heading.type === 'h3' ? 'is-sub' : undefined}>
+          <li key={heading.id} className={heading.type === "h3" ? "is-sub" : undefined}>
             <a href={`#${heading.id}`}>{heading.text}</a>
           </li>
         ))}

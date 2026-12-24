@@ -4,7 +4,7 @@
    Framework-agnostic. Vanilla JS, zero dependencies.
    Adapted from .trae/skills/scroll-world/references/scrub-engine.js into TS.
 
-   Asset slot layout (relative to public/ served by Vite):
+   Asset slot layout (relative to public/):
      /scroll-world/stills/still_{slug}.{png|webp}     # posters / fallback
      /scroll-world/stills/still_{slug}-m.{png|webp}   # mobile portrait poster
      /scroll-world/vid/{slug}.mp4                     # dive clip
@@ -15,91 +15,91 @@
    ========================================================================== */
 
 export interface SwSectionCta {
-  primary?: { label: string; href: string }
-  secondary?: { label: string; href: string }
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
 }
 
 export interface SwSection {
-  id: string
-  label: string
-  accent?: string
-  eyebrow?: string
-  title?: string
-  body?: string
-  tags?: string[]
-  scroll?: number
-  linger?: number
-  cta?: SwSectionCta
-  still?: string
-  stillMobile?: string
-  clip?: string
-  clipMobile?: string
+  id: string;
+  label: string;
+  accent?: string;
+  eyebrow?: string;
+  title?: string;
+  body?: string;
+  tags?: string[];
+  scroll?: number;
+  linger?: number;
+  cta?: SwSectionCta;
+  still?: string;
+  stillMobile?: string;
+  clip?: string;
+  clipMobile?: string;
 }
 
 export interface SwConfig {
-  brand?: { name: string; href?: string }
-  cta?: { label: string; href: string }
-  extraLinks?: { label: string; href: string }[]
-  hint?: string
-  nav?: boolean
-  atmosphere?: boolean
-  diveScroll?: number
-  connScroll?: number
-  crossfade?: number
-  sections: SwSection[]
-  connectors?: (string | null | undefined)[]
-  connectorsMobile?: (string | null | undefined)[]
+  brand?: { name: string; href?: string };
+  cta?: { label: string; href: string };
+  extraLinks?: { label: string; href: string }[];
+  hint?: string;
+  nav?: boolean;
+  atmosphere?: boolean;
+  diveScroll?: number;
+  connScroll?: number;
+  crossfade?: number;
+  sections: SwSection[];
+  connectors?: (string | null | undefined)[];
+  connectorsMobile?: (string | null | undefined)[];
 }
 
-type AnyElem = HTMLElement
+type AnyElem = HTMLElement;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string): HTMLElementTagNameMap[K] {
-  const n = document.createElement(tag)
-  if (cls) n.className = cls
-  return n
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  return n;
 }
 function pad(n: number) {
-  return String(n).padStart(2, '0')
+  return String(n).padStart(2, "0");
 }
 function esc(s: unknown): string {
   return String(s).replace(/[&<>"]/g, (c) =>
-    (c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'),
-  )
+    c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;",
+  );
 }
 function ctaBtns(cta: SwSectionCta) {
-  let h = ''
+  let h = "";
   if (cta.primary)
-    h += `<a class="sw-btn sw-btn--primary" href="${esc(cta.primary.href || '#')}">${esc(cta.primary.label)}</a>`
+    h += `<a class="sw-btn sw-btn--primary" href="${esc(cta.primary.href || "#")}">${esc(cta.primary.label)}</a>`;
   if (cta.secondary)
-    h += `<a class="sw-btn sw-btn--ghost" href="${esc(cta.secondary.href || '#')}">${esc(cta.secondary.label)}</a>`
-  return h
+    h += `<a class="sw-btn sw-btn--ghost" href="${esc(cta.secondary.href || "#")}">${esc(cta.secondary.label)}</a>`;
+  return h;
 }
 
 /* ---------- helpers exported for future testing -------------------------- */
 function seedParticles(host: HTMLDivElement | null | undefined, reduce: boolean) {
-  if (!host || reduce) return
-  const kinds = ['dot', 'dot', 'ring']
+  if (!host || reduce) return;
+  const kinds = ["dot", "dot", "ring"];
   const seeds = [
     7, 23, 41, 58, 71, 88, 12, 34, 52, 66, 83, 95, 18, 29, 47, 63, 77, 91, 5, 38, 55, 69, 82, 97,
-  ]
+  ];
   for (let k = 0; k < 20; k++) {
-    const s = document.createElement('span')
-    s.className = 'sw-pt sw-pt--' + (kinds[k % kinds.length] || 'dot')
-    s.style.left = seeds[k % seeds.length] + 'vw'
-    s.style.top = (((seeds[(k * 3) % seeds.length] || 0) * 1.3) % 100) + 'vh'
+    const s = document.createElement("span");
+    s.className = "sw-pt sw-pt--" + (kinds[k % kinds.length] || "dot");
+    s.style.left = seeds[k % seeds.length] + "vw";
+    s.style.top = (((seeds[(k * 3) % seeds.length] || 0) * 1.3) % 100) + "vh";
     s.style.setProperty(
-      '--sw-sc',
+      "--sw-sc",
       (0.5 + (((seeds[(k * 5) % seeds.length] || 0) % 60) / 60) * 1.1).toFixed(2),
-    )
-    const dur = 14 + ((seeds[(k * 7) % seeds.length] || 0) % 22)
-    s.style.animationDuration = dur + 's'
-    s.style.animationDelay = (-((seeds[(k * 2) % seeds.length] || 0) % dur)) + 's'
-    host.appendChild(s)
+    );
+    const dur = 14 + ((seeds[(k * 7) % seeds.length] || 0) % 22);
+    s.style.animationDuration = dur + "s";
+    s.style.animationDelay = -((seeds[(k * 2) % seeds.length] || 0) % dur) + "s";
+    host.appendChild(s);
   }
 }
 
 function injectCSS() {
-  if (document.getElementById('sw-css')) return
+  if (document.getElementById("sw-css")) return;
   const css = `
   .sw-root{--sw-bg:#050505;--sw-ink:#F5F5F5;--sw-ink-soft:#B0B0B0;--sw-accent:#00C8E8;
     --sw-font-display:var(--font-display,"Bricolage Grotesque",ui-rounded,system-ui,sans-serif);
@@ -175,63 +175,69 @@ function injectCSS() {
     .sw-btn{padding:15px 26px;}
   }
   @media (prefers-reduced-motion:reduce){ .sw-hint i::after{animation:none;} .sw-pt{display:none;} }
-  `
-  const style = document.createElement('style')
-  style.id = 'sw-css'
-  style.textContent = '@layer sw {\n' + css + '\n}'
-  document.head.appendChild(style)
+  `;
+  const style = document.createElement("style");
+  style.id = "sw-css";
+  style.textContent = "@layer sw {\n" + css + "\n}";
+  document.head.appendChild(style);
 }
 
 /* ---------- engine -------------------------------------------------------- */
 export interface SwHandle {
-  destroy: () => void
+  destroy: () => void;
 }
 
 export function mountScrollWorld(container: HTMLElement, config: SwConfig): SwHandle {
-  const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const coarse = typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches
-  const smallMQ = typeof window !== 'undefined' ? window.matchMedia('(max-width: 860px)') : { matches: false } as MediaQueryList
-  const isMobile = () => coarse || smallMQ.matches
-  const SECTIONS = config.sections || []
-  const CONNECTORS = config.connectors || []
-  const CONNECTORS_M = config.connectorsMobile || []
-  const DIVE_W = config.diveScroll || 1.3
-  const CONN_W = config.connScroll || 0.9
-  const CROSSFADE = config.crossfade != null ? config.crossfade : 0.12
-  const N = SECTIONS.length
-  if (!N) return { destroy: () => {} }
+  const reduce =
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse =
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const smallMQ =
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 860px)")
+      : ({ matches: false } as MediaQueryList);
+  const isMobile = () => coarse || smallMQ.matches;
+  const SECTIONS = config.sections || [];
+  const CONNECTORS = config.connectors || [];
+  const CONNECTORS_M = config.connectorsMobile || [];
+  const DIVE_W = config.diveScroll || 1.3;
+  const CONN_W = config.connScroll || 0.9;
+  const CROSSFADE = config.crossfade != null ? config.crossfade : 0.12;
+  const N = SECTIONS.length;
+  if (!N) return { destroy: () => {} };
 
-  injectCSS()
-  container.classList.add('sw-root')
-  container.style.position = 'relative'
+  injectCSS();
+  container.classList.add("sw-root");
+  container.style.position = "relative";
 
   // Segment chain
   type Seg = {
-    kind: 'dive' | 'conn'
-    si: number
-    clip?: string
-    clipM?: string
-    still?: string
-    stillM?: string
-    accent?: string
-    w: number
-    linger?: number
-    start: number
-    end: number
-    el: AnyElem
-    img: HTMLImageElement
-    video: HTMLVideoElement | null
-    hasClip: boolean
-    loading: boolean
-    ready: boolean
-    cur: number
-    target: number
-    visible: boolean
-  }
-  const SEGMENTS: Seg[] = []
-  ;(SECTIONS as Array<SwSection & { _seg?: Seg }>).forEach((s, i) => {
+    kind: "dive" | "conn";
+    si: number;
+    clip?: string;
+    clipM?: string;
+    still?: string;
+    stillM?: string;
+    accent?: string;
+    w: number;
+    linger?: number;
+    start: number;
+    end: number;
+    el: AnyElem;
+    img: HTMLImageElement;
+    video: HTMLVideoElement | null;
+    hasClip: boolean;
+    loading: boolean;
+    ready: boolean;
+    cur: number;
+    target: number;
+    visible: boolean;
+  };
+  const SEGMENTS: Seg[] = [];
+  (SECTIONS as Array<SwSection & { _seg?: Seg }>).forEach((s, i) => {
     const dive: Seg = {
-      kind: 'dive',
+      kind: "dive",
       si: i,
       clip: s.clip,
       clipM: s.clipMobile,
@@ -251,12 +257,12 @@ export function mountScrollWorld(container: HTMLElement, config: SwConfig): SwHa
       cur: 0,
       target: 0,
       visible: false,
-    }
-    SEGMENTS.push(dive)
-    s._seg = dive
+    };
+    SEGMENTS.push(dive);
+    s._seg = dive;
     if (i < N - 1 && CONNECTORS[i]) {
       SEGMENTS.push({
-        kind: 'conn',
+        kind: "conn",
         si: i,
         clip: CONNECTORS[i] || undefined,
         clipM: CONNECTORS_M[i] || undefined,
@@ -275,338 +281,352 @@ export function mountScrollWorld(container: HTMLElement, config: SwConfig): SwHa
         cur: 0,
         target: 0,
         visible: false,
-      })
+      });
     }
-  })
-  const NSEG = SEGMENTS.length
+  });
+  const NSEG = SEGMENTS.length;
 
   // DOM
-  const sky = el('div', 'sw-sky') as HTMLDivElement
+  const sky = el("div", "sw-sky") as HTMLDivElement;
   if (config.atmosphere !== false) {
-    sky.appendChild(el('div', 'sw-sky__grad'))
-    sky.appendChild(el('div', 'sw-sky__glow'))
+    sky.appendChild(el("div", "sw-sky__grad"));
+    sky.appendChild(el("div", "sw-sky__glow"));
   }
-  const particles = el('div', 'sw-particles') as HTMLDivElement
-  sky.appendChild(particles)
+  const particles = el("div", "sw-particles") as HTMLDivElement;
+  sky.appendChild(particles);
 
-  const scrollbar = el('div', 'sw-scrollbar') as HTMLDivElement
-  const scrollbarFill = el('span')
-  scrollbar.appendChild(scrollbarFill)
+  const scrollbar = el("div", "sw-scrollbar") as HTMLDivElement;
+  const scrollbarFill = el("span");
+  scrollbar.appendChild(scrollbarFill);
 
-  const topbar = el('div', 'sw-topbar') as HTMLDivElement
+  const topbar = el("div", "sw-topbar") as HTMLDivElement;
   if (config.brand) {
-    const brand = el('a', 'sw-brand') as HTMLAnchorElement
-    brand.href = config.brand.href || '#'
-    const mark = el('img', 'sw-brand__mark') as HTMLImageElement
-    mark.src = '/brand/logo-mark.png'
-    mark.alt = ''
-    mark.width = 28
-    mark.height = 28
-    brand.appendChild(mark)
-    const nm = el('span', 'sw-brand__name')
-    nm.textContent = config.brand.name || ''
-    brand.appendChild(nm)
-    topbar.appendChild(brand)
+    const brand = el("a", "sw-brand") as HTMLAnchorElement;
+    brand.href = config.brand.href || "#";
+    const mark = el("img", "sw-brand__mark") as HTMLImageElement;
+    mark.src = "/brand/logo-mark.png";
+    mark.alt = "";
+    mark.width = 28;
+    mark.height = 28;
+    brand.appendChild(mark);
+    const nm = el("span", "sw-brand__name");
+    nm.textContent = config.brand.name || "";
+    brand.appendChild(nm);
+    topbar.appendChild(brand);
   }
-  const nav = el('nav', 'sw-nav') as HTMLElement
-  if (config.nav !== false) topbar.appendChild(nav)
+  const nav = el("nav", "sw-nav") as HTMLElement;
+  if (config.nav !== false) topbar.appendChild(nav);
   if (config.cta && config.cta.label) {
-    const c = el('a', 'sw-topcta') as HTMLAnchorElement
-    c.href = config.cta.href || '#'
-    c.textContent = config.cta.label
-    topbar.appendChild(c)
+    const c = el("a", "sw-topcta") as HTMLAnchorElement;
+    c.href = config.cta.href || "#";
+    c.textContent = config.cta.label;
+    topbar.appendChild(c);
   }
 
-  const stage = el('div', 'sw-stage') as HTMLDivElement
-  const copylayer = el('div', 'sw-copylayer') as HTMLDivElement
-  const route = el('div', 'sw-route') as HTMLDivElement
-  const hint = el('div', 'sw-hint') as HTMLDivElement
-  const hintText = el('span')
-  hintText.textContent = config.hint || 'scroll'
-  hint.appendChild(hintText)
-  hint.appendChild(el('i'))
-  const track = el('div', 'sw-track') as HTMLDivElement
+  const stage = el("div", "sw-stage") as HTMLDivElement;
+  const copylayer = el("div", "sw-copylayer") as HTMLDivElement;
+  const route = el("div", "sw-route") as HTMLDivElement;
+  const hint = el("div", "sw-hint") as HTMLDivElement;
+  const hintText = el("span");
+  hintText.textContent = config.hint || "scroll";
+  hint.appendChild(hintText);
+  hint.appendChild(el("i"));
+  const track = el("div", "sw-track") as HTMLDivElement;
 
-  ;[sky, scrollbar, topbar, stage, copylayer, route, hint, track].forEach((n) => container.appendChild(n))
+  [sky, scrollbar, topbar, stage, copylayer, route, hint, track].forEach((n) =>
+    container.appendChild(n),
+  );
 
   SEGMENTS.forEach((s) => {
-    const scene = el('div', 'sw-scene')
-    scene.style.setProperty('--sw-accent', s.accent || '')
-    const img = el('img', 'sw-scene__still') as HTMLImageElement
-    img.alt = ''
-    img.decoding = 'async'
-    img.loading = 'lazy'
-    const poster = isMobile() && s.stillM ? s.stillM : s.still
-    if (poster) img.src = poster
-    scene.appendChild(img)
-    stage.appendChild(scene)
-    s.el = scene
-    s.img = img
-  })
+    const scene = el("div", "sw-scene");
+    scene.style.setProperty("--sw-accent", s.accent || "");
+    const img = el("img", "sw-scene__still") as HTMLImageElement;
+    img.alt = "";
+    img.decoding = "async";
+    img.loading = "lazy";
+    const poster = isMobile() && s.stillM ? s.stillM : s.still;
+    if (poster) img.src = poster;
+    scene.appendChild(img);
+    stage.appendChild(scene);
+    s.el = scene;
+    s.img = img;
+  });
 
-  const copies: HTMLElement[] = []
-  const dots: HTMLButtonElement[] = []
+  const copies: HTMLElement[] = [];
+  const dots: HTMLButtonElement[] = [];
   SECTIONS.forEach((s, i) => {
-    const c = el('article', 'sw-copy') as HTMLElement
-    c.style.setProperty('--sw-accent', s.accent || '')
+    const c = el("article", "sw-copy") as HTMLElement;
+    c.style.setProperty("--sw-accent", s.accent || "");
     c.innerHTML =
       `<span class="sw-copy__num">${pad(i + 1)} / ${pad(N)}</span>` +
-      (s.eyebrow ? `<span class="sw-copy__eyebrow">${esc(s.eyebrow)}</span>` : '') +
-      (s.title ? `<h2 class="sw-copy__title">${esc(s.title)}</h2>` : '') +
-      (s.body ? `<p class="sw-copy__body">${esc(s.body)}</p>` : '') +
-      (s.tags && s.tags.length ? `<ul class="sw-copy__tags">${s.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
-      (s.cta ? `<div class="sw-copy__cta">${ctaBtns(s.cta)}</div>` : '')
-    copylayer.appendChild(c)
-    copies.push(c)
+      (s.eyebrow ? `<span class="sw-copy__eyebrow">${esc(s.eyebrow)}</span>` : "") +
+      (s.title ? `<h2 class="sw-copy__title">${esc(s.title)}</h2>` : "") +
+      (s.body ? `<p class="sw-copy__body">${esc(s.body)}</p>` : "") +
+      (s.tags && s.tags.length
+        ? `<ul class="sw-copy__tags">${s.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
+        : "") +
+      (s.cta ? `<div class="sw-copy__cta">${ctaBtns(s.cta)}</div>` : "");
+    copylayer.appendChild(c);
+    copies.push(c);
 
-    const dot = el('button', 'sw-route__dot') as HTMLButtonElement
-    dot.type = 'button'
-    dot.style.setProperty('--sw-accent', s.accent || '')
-    dot.innerHTML = `<span class="sw-route__label">${esc(s.label || '')}</span><i></i>`
-    dot.addEventListener('click', () => jumpTo(i))
-    route.appendChild(dot)
-    dots.push(dot)
+    const dot = el("button", "sw-route__dot") as HTMLButtonElement;
+    dot.type = "button";
+    dot.style.setProperty("--sw-accent", s.accent || "");
+    dot.innerHTML = `<span class="sw-route__label">${esc(s.label || "")}</span><i></i>`;
+    dot.addEventListener("click", () => jumpTo(i));
+    route.appendChild(dot);
+    dots.push(dot);
 
     if (config.nav !== false) {
-      const b = el('button', 'sw-nav__item') as HTMLButtonElement
-      b.type = 'button'
-      b.textContent = s.label || ''
-      b.addEventListener('click', () => jumpTo(i))
-      nav.appendChild(b)
+      const b = el("button", "sw-nav__item") as HTMLButtonElement;
+      b.type = "button";
+      b.textContent = s.label || "";
+      b.addEventListener("click", () => jumpTo(i));
+      nav.appendChild(b);
     }
-  })
+  });
 
   if (config.nav !== false && config.extraLinks) {
     config.extraLinks.forEach((link) => {
-      const a = el('a', 'sw-nav__item sw-nav__page') as HTMLAnchorElement
-      a.href = link.href
-      a.textContent = link.label
-      nav.appendChild(a)
-    })
+      const a = el("a", "sw-nav__item sw-nav__page") as HTMLAnchorElement;
+      a.href = link.href;
+      a.textContent = link.label;
+      nav.appendChild(a);
+    });
   }
 
   // math
-  const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+  const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const smooth = (x: number) => {
-    x = clamp(x)
-    return x * x * (3 - 2 * x)
-  }
+    x = clamp(x);
+    return x * x * (3 - 2 * x);
+  };
   const lingerEase = (x: number, L: number) => {
-    L = clamp(L)
-    const c = x - 0.5
-    return (1 - L) * x + L * (4 * c * c * c + 0.5)
-  }
-  let vh = typeof window !== 'undefined' ? window.innerHeight : 800
-  let stageX = 0
-  let totalW = 0
-  let activeIndex = -1
-  let ticking = false
-  let laidOutW = typeof window !== 'undefined' ? window.innerWidth : 1200
+    L = clamp(L);
+    const c = x - 0.5;
+    return (1 - L) * x + L * (4 * c * c * c + 0.5);
+  };
+  let vh = typeof window !== "undefined" ? window.innerHeight : 800;
+  let stageX = 0;
+  let totalW = 0;
+  let activeIndex = -1;
+  let ticking = false;
+  let laidOutW = typeof window !== "undefined" ? window.innerWidth : 1200;
 
   function layout() {
-    vh = window.innerHeight
-    laidOutW = window.innerWidth
-    stageX = window.innerWidth > 860 ? 4 : 0
-    let off = 0
+    vh = window.innerHeight;
+    laidOutW = window.innerWidth;
+    stageX = window.innerWidth > 860 ? 4 : 0;
+    let off = 0;
     SEGMENTS.forEach((s) => {
-      s.start = off * vh
-      off += s.w
-      s.end = off * vh
-    })
-    totalW = off
-    track.style.height = totalW * vh + vh + 'px'
-    read()
+      s.start = off * vh;
+      off += s.w;
+      s.end = off * vh;
+    });
+    totalW = off;
+    track.style.height = totalW * vh + vh + "px";
+    read();
   }
 
   function jumpTo(i: number) {
-    const sec = SECTIONS[i] as SwSection & { _seg?: Seg }
-    const seg = sec._seg
-    if (!seg) return
+    const sec = SECTIONS[i] as SwSection & { _seg?: Seg };
+    const seg = sec._seg;
+    if (!seg) return;
     window.scrollTo({
       top: seg.start + (seg.end - seg.start) * 0.5,
-      behavior: reduce ? 'auto' : ('smooth' as ScrollBehavior),
-    })
+      behavior: reduce ? "auto" : ("smooth" as ScrollBehavior),
+    });
   }
 
   function loadClip(s: Seg) {
-    if (reduce || s.loading || !s.clip) return
-    s.loading = true
-    const url = isMobile() && s.clipM ? s.clipM : s.clip
+    if (reduce || s.loading || !s.clip) return;
+    s.loading = true;
+    const url = isMobile() && s.clipM ? s.clipM : s.clip;
     fetch(url)
-      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error('404'))))
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("404"))))
       .then((blob) => {
-        const v = document.createElement('video')
-        v.className = 'sw-scene__video'
-        v.muted = true
-        v.playsInline = true
-        v.preload = 'auto'
-        v.setAttribute('muted', '')
-        v.setAttribute('playsinline', '')
-        v.src = URL.createObjectURL(blob)
-        v.addEventListener('loadedmetadata', () => {
-          s.ready = true
-          read()
-        })
+        const v = document.createElement("video");
+        v.className = "sw-scene__video";
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = "auto";
+        v.setAttribute("muted", "");
+        v.setAttribute("playsinline", "");
+        v.src = URL.createObjectURL(blob);
+        v.addEventListener("loadedmetadata", () => {
+          s.ready = true;
+          read();
+        });
         v.addEventListener(
-          'seeked',
+          "seeked",
           () => {
-            s.el.classList.add('has-clip')
+            s.el.classList.add("has-clip");
           },
           { once: true },
-        )
-        v.addEventListener('loadeddata', () => {
+        );
+        v.addEventListener("loadeddata", () => {
           try {
-            v.pause()
+            v.pause();
           } catch {
             /* noop */
           }
-          if (userReady) primeVideo(v)
-        })
-        s.el.appendChild(v)
-        s.video = v
-        s.hasClip = true
+          if (userReady) primeVideo(v);
+        });
+        s.el.appendChild(v);
+        s.video = v;
+        s.hasClip = true;
       })
       .catch(() => {
-        s.loading = false
-      })
+        s.loading = false;
+      });
   }
 
   function read() {
-    const y = window.scrollY || (window.pageYOffset as number)
-    const fade = CROSSFADE * vh
-    let ci = 0
-    for (let i = 0; i < NSEG; i++) if (y >= SEGMENTS[i].start) ci = i
+    const y = window.scrollY || (window.pageYOffset as number);
+    const fade = CROSSFADE * vh;
+    let ci = 0;
+    for (let i = 0; i < NSEG; i++) if (y >= SEGMENTS[i].start) ci = i;
 
     for (let i = 0; i < NSEG; i++) {
-      const s = SEGMENTS[i]
-      if (y > s.start - 1.6 * vh && y < s.end + 1.6 * vh) loadClip(s)
-      const span = s.end - s.start || 1
-      const local = clamp((y - s.start) / span, 0, 1)
-      s.target = s.linger ? lingerEase(local, s.linger) : local
-      let outside = 0
-      if (y < s.start) outside = s.start - y
-      else if (y > s.end) outside = y - s.end
-      const op = smooth(1 - outside / fade)
-      s.el.style.opacity = String(op)
-      s.visible = op > 0.001
-      s.el.style.zIndex = i === ci ? '120' : String(100 + Math.round(op * 10))
+      const s = SEGMENTS[i];
+      if (y > s.start - 1.6 * vh && y < s.end + 1.6 * vh) loadClip(s);
+      const span = s.end - s.start || 1;
+      const local = clamp((y - s.start) / span, 0, 1);
+      s.target = s.linger ? lingerEase(local, s.linger) : local;
+      let outside = 0;
+      if (y < s.start) outside = s.start - y;
+      else if (y > s.end) outside = y - s.end;
+      const op = smooth(1 - outside / fade);
+      s.el.style.opacity = String(op);
+      s.visible = op > 0.001;
+      s.el.style.zIndex = i === ci ? "120" : String(100 + Math.round(op * 10));
       if (!s.hasClip || !s.ready) {
-        const sc = reduce ? 1 : 1.03 + local * 0.14
-        s.img.style.transform = `translateX(${stageX - 2}vw) scale(${sc.toFixed(3)})`
+        const sc = reduce ? 1 : 1.03 + local * 0.14;
+        s.img.style.transform = `translateX(${stageX - 2}vw) scale(${sc.toFixed(3)})`;
       }
     }
 
     for (let i = 0; i < N; i++) {
-      const seg = (SECTIONS[i] as SwSection & { _seg?: Seg })._seg!
-      if (!seg) continue
-      const span = seg.end - seg.start || 1
-      const pr = clamp((y - seg.start) / span, 0, 1)
-      const before = y < seg.start
-      const after = y > seg.end
-      let cop: number
-      if (i === 0) cop = after ? 0 : smooth(1 - pr / 0.62)
-      else if (i === N - 1) cop = before ? 0 : smooth(pr / 0.4)
-      else cop = before || after ? 0 : smooth(1 - Math.abs(pr - 0.5) / 0.5)
-      const c = copies[i]
-      c.style.opacity = String(cop)
-      c.style.transform = reduce ? 'none' : `translateY(${(0.5 - pr) * 4}vh)`
-      c.style.pointerEvents = cop > 0.5 ? 'auto' : 'none'
+      const seg = (SECTIONS[i] as SwSection & { _seg?: Seg })._seg!;
+      if (!seg) continue;
+      const span = seg.end - seg.start || 1;
+      const pr = clamp((y - seg.start) / span, 0, 1);
+      const before = y < seg.start;
+      const after = y > seg.end;
+      let cop: number;
+      if (i === 0) cop = after ? 0 : smooth(1 - pr / 0.62);
+      else if (i === N - 1) cop = before ? 0 : smooth(pr / 0.4);
+      else cop = before || after ? 0 : smooth(1 - Math.abs(pr - 0.5) / 0.5);
+      const c = copies[i];
+      c.style.opacity = String(cop);
+      c.style.transform = reduce ? "none" : `translateY(${(0.5 - pr) * 4}vh)`;
+      c.style.pointerEvents = cop > 0.5 ? "auto" : "none";
     }
 
-    const cur = SEGMENTS[ci]!
-    let near: number
-    if (!cur) near = 0
-    else if (cur.kind === 'dive') near = cur.si
+    const cur = SEGMENTS[ci]!;
+    let near: number;
+    if (!cur) near = 0;
+    else if (cur.kind === "dive") near = cur.si;
     else {
-      const span = cur.end - cur.start || 1
-      near = ((y - cur.start) / span > 0.5 ? cur.si + 1 : cur.si) as number
+      const span = cur.end - cur.start || 1;
+      near = ((y - cur.start) / span > 0.5 ? cur.si + 1 : cur.si) as number;
     }
-    near = clamp(near, 0, N - 1)
+    near = clamp(near, 0, N - 1);
     if (near !== activeIndex) {
-      activeIndex = near
-      dots.forEach((d, k) => d.classList.toggle('is-active', k === near))
-      nav.querySelectorAll('.sw-nav__item').forEach((n, k) =>
-        (n as HTMLElement).classList.toggle('is-active', k === near),
-      )
-      container.style.setProperty('--sw-accent', SECTIONS[near].accent || '')
+      activeIndex = near;
+      dots.forEach((d, k) => d.classList.toggle("is-active", k === near));
+      nav
+        .querySelectorAll(".sw-nav__item")
+        .forEach((n, k) => (n as HTMLElement).classList.toggle("is-active", k === near));
+      container.style.setProperty("--sw-accent", SECTIONS[near].accent || "");
     }
-    scrollbarFill.style.transform = `scaleX(${clamp(y / (totalW * vh))})`
-    hint.style.opacity = String(clamp(1 - y / (0.5 * vh)))
-    if (particles) particles.style.transform = `translate3d(0, ${-y * 0.05}px, 0)`
-    ticking = false
+    scrollbarFill.style.transform = `scaleX(${clamp(y / (totalW * vh))})`;
+    hint.style.opacity = String(clamp(1 - y / (0.5 * vh)));
+    if (particles) particles.style.transform = `translate3d(0, ${-y * 0.05}px, 0)`;
+    ticking = false;
   }
 
   function raf() {
-    const eps = isMobile() ? 0.02 : 0.008
+    const eps = isMobile() ? 0.02 : 0.008;
     for (let i = 0; i < NSEG; i++) {
-      const s = SEGMENTS[i]
-      if (!s.hasClip || !s.ready || !s.video) continue
-      if (s.video.seeking) continue
-      if (!s.visible && Math.abs(s.cur - s.target) < 0.002) continue
-      s.cur += (s.target - s.cur) * (reduce ? 1 : 0.18)
-      const dur = s.video.duration || 1
-      const t = clamp(s.cur, 0, 0.999) * dur
+      const s = SEGMENTS[i];
+      if (!s.hasClip || !s.ready || !s.video) continue;
+      if (s.video.seeking) continue;
+      if (!s.visible && Math.abs(s.cur - s.target) < 0.002) continue;
+      s.cur += (s.target - s.cur) * (reduce ? 1 : 0.18);
+      const dur = s.video.duration || 1;
+      const t = clamp(s.cur, 0, 0.999) * dur;
       if (Math.abs(s.video.currentTime - t) > eps) {
         try {
-          s.video.currentTime = t
+          s.video.currentTime = t;
         } catch {
           /* noop */
         }
       }
     }
-    requestAnimationFrame(raf)
+    requestAnimationFrame(raf);
   }
 
-  let userReady = false
+  let userReady = false;
   function primeVideo(v: HTMLVideoElement | null) {
-    if (!isMobile() || !v) return
+    if (!isMobile() || !v) return;
     try {
-      const p = v.play() as Promise<void> | undefined
-      if (p && p.then) p.then(() => { try { v.pause() } catch { /* noop */ } }).catch(() => { /* noop */ })
+      const p = v.play() as Promise<void> | undefined;
+      if (p && p.then)
+        p.then(() => {
+          try {
+            v.pause();
+          } catch {
+            /* noop */
+          }
+        }).catch(() => {
+          /* noop */
+        });
     } catch {
       /* noop */
     }
   }
   function onFirstGesture() {
-    if (userReady) return
-    userReady = true
-    SEGMENTS.forEach((s) => primeVideo(s.video))
+    if (userReady) return;
+    userReady = true;
+    SEGMENTS.forEach((s) => primeVideo(s.video));
   }
-  window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true })
-  window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true })
+  window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
+  window.addEventListener("touchstart", onFirstGesture, { once: true, passive: true });
 
-  seedParticles(particles, reduce || coarse)
+  seedParticles(particles, reduce || coarse);
   const onScroll = () => {
     if (!ticking) {
-      ticking = true
-      requestAnimationFrame(read)
+      ticking = true;
+      requestAnimationFrame(read);
     }
-  }
+  };
   function onResize() {
-    if (coarse && window.innerWidth === laidOutW) return
-    layout()
+    if (coarse && window.innerWidth === laidOutW) return;
+    layout();
   }
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onResize)
-  window.addEventListener('orientationchange', layout)
-  window.addEventListener('load', layout)
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", layout);
+  window.addEventListener("load", layout);
 
-  layout()
-  requestAnimationFrame(raf)
+  layout();
+  requestAnimationFrame(raf);
 
   return {
     destroy() {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
-      window.removeEventListener('orientationchange', layout)
-      window.removeEventListener('pointerdown', onFirstGesture)
-      window.removeEventListener('touchstart', onFirstGesture)
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", layout);
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("touchstart", onFirstGesture);
       // release blob URLs
       SEGMENTS.forEach((s) => {
-        if (s.video && s.video.src && s.video.src.startsWith('blob:')) URL.revokeObjectURL(s.video.src)
-      })
-      container.innerHTML = ''
-      container.classList.remove('sw-root')
+        if (s.video && s.video.src && s.video.src.startsWith("blob:"))
+          URL.revokeObjectURL(s.video.src);
+      });
+      container.innerHTML = "";
+      container.classList.remove("sw-root");
     },
-  }
+  };
 }

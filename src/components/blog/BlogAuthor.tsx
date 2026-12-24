@@ -1,4 +1,4 @@
-import type { ArticleAuthor } from '../../blog/types';
+import type { ArticleAuthor } from "../../blog/types";
 
 export function BlogAuthor({ author }: { author: ArticleAuthor }) {
   return (

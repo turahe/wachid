@@ -1,21 +1,19 @@
 # Routing
 
-Routing is custom. There is no React Router. `App` reads `window.location.pathname` and re-renders when history changes.
+Routing is the Next.js App Router. File paths under `app/` map to URLs.
 
 ## Route table
 
-`parseRoute` in `src/router/routes.ts`:
+| Path          | File                       |
+| ------------- | -------------------------- |
+| `/`           | `app/page.tsx`             |
+| `/blog`       | `app/blog/page.tsx`        |
+| `/blog/:slug` | `app/blog/[slug]/page.tsx` |
+| `/privacy`    | `app/privacy/page.tsx`     |
+| `/policy`     | `app/policy/page.tsx`      |
+| anything else | `app/not-found.tsx`        |
 
-| Path | Route |
-| --- | --- |
-| `/` | `{ name: 'world' }` |
-| `/blog` | `{ name: 'blog' }` |
-| `/blog/:slug` | `{ name: 'article', slug }` |
-| `/privacy` | `{ name: 'privacy' }` |
-| `/policy` | `{ name: 'policy' }` |
-| anything else | `{ name: 'missing' }` |
-
-Trailing slashes are stripped. The article slug is URI-decoded.
+An unknown article slug uses `app/blog/[slug]/not-found.tsx`. Unexpected render errors use `app/error.tsx`. Blog listing and article segments also have `loading.tsx` files.
 
 ## World hash
 
@@ -25,20 +23,12 @@ The homepage skip link uses `#sw-top`. The brand link uses `#/world`.
 
 ## Client navigation
 
-`navigate(to)` in `src/router/navigation.ts`:
-
-1. `history.pushState`
-2. dispatch `popstate` so `App` re-reads the route
-3. `window.scrollTo(0, 0)`
-
-`BlogLink` intercepts unmodified left clicks on same-origin paths that start with `/`. Modified clicks (meta, ctrl, shift, alt, non-primary button) keep the native anchor behavior.
-
-`App` also listens to `hashchange`, which matters on the world page.
+`BlogLink` uses Next.js `Link` for same-origin paths.
 
 ## Search query
 
-`BlogPage` seeds the search box from `?q=` on first render. Later typing updates React state only; it does not rewrite the query string.
+`app/blog/page.tsx` reads `?q=` and `?category=` on the server and seeds the listing. Typing or changing a category filters the already loaded articles in the browser and rewrites the query string with `router.replace`.
 
 ## Refresh and back/forward
 
-Because blog URLs are real paths, refresh, back, and forward work as long as the host returns the SPA shell for those paths. Playwright covers listing ↔ article history in `e2e/blog.spec.ts`.
+Blog URLs are real server routes. Refresh, back, and forward request those routes again. Playwright covers listing ↔ article history in `e2e/blog.spec.ts`.

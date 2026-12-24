@@ -1,6 +1,6 @@
-import type { Article } from '../../blog/types';
-import { formatArticleDate, readingLabel } from '../../blog/format';
-import { BlogLink } from './BlogLink';
+import type { Article } from "../../blog/types";
+import { formatArticleDate, readingLabel } from "../../blog/format";
+import { BlogLink } from "./BlogLink";
 
 export function BlogCard({ article }: { article: Article }) {
   return (

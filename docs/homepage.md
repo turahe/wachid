@@ -13,15 +13,15 @@ The React tree does not own the scroll animation after mount. The engine writes 
 
 ## Sections
 
-| Order | Id | Media slug | Topic |
-| --- | --- | --- | --- |
-| 1 | `terminal` | `01_terminal` | Prompt / network |
-| 2 | `code` | `02_code_to_system` | Code to system |
-| 3 | `architecture` | `03_architecture` | Architecture |
-| 4 | `infra` | `04_invisible_infra` | Infrastructure |
-| 5 | `ai` | `05_ai_engineer` | AI engineering |
-| 6 | `projects` | `06_projects` | Shipped work |
-| 7 | `contact` | `07_contact` | Contact |
+| Order | Id             | Media slug           | Topic            |
+| ----- | -------------- | -------------------- | ---------------- |
+| 1     | `terminal`     | `01_terminal`        | Prompt / network |
+| 2     | `code`         | `02_code_to_system`  | Code to system   |
+| 3     | `architecture` | `03_architecture`    | Architecture     |
+| 4     | `infra`        | `04_invisible_infra` | Infrastructure   |
+| 5     | `ai`           | `05_ai_engineer`     | AI engineering   |
+| 6     | `projects`     | `06_projects`        | Shipped work     |
+| 7     | `contact`      | `07_contact`         | Contact          |
 
 Each section points at:
 
@@ -44,9 +44,3 @@ Mobile detection uses coarse pointer or viewport width `<= 860px`. `prefers-redu
 ## Assets
 
 Media lives in `public/scroll-world/`. Brand marks live in `public/brand/` and the favicon set in `public/`.
-
-## Unused 3D world
-
-`src/lego/` can build an instanced brick landscape with Three.js and GSAP ScrollTrigger. `LegoWorld` lazy-loads `createLegoWorld`, and falls back when WebGL is missing or reduced motion is requested. `App` does not mount it. Treat it as retained experiment code unless a later change wires it back in.
-
-Older chapter components under `src/sections/` (`Hero`, `Architecture`, `Projects`, and the rest) are likewise unused by the current route table.

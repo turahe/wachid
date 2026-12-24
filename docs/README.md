@@ -1,20 +1,20 @@
 # Homepage documentation
 
-This directory documents the Nur Wachid homepage: a React + Vite single-page app with a scroll-driven portfolio world and a blog backed by the Go `blog-api`.
+This directory documents the Nur Wachid homepage: a Next.js app with a scroll-driven portfolio world and a blog backed by the Go `blog-api`.
 
 ## Contents
 
-| Document | What it covers |
-| --- | --- |
-| [Architecture](./architecture.md) | Runtime shape, entrypoints, live vs unused modules |
-| [Development](./development.md) | Local setup, scripts, environment variables, API proxy |
-| [Routing](./routing.md) | Path routes, world hash, client navigation |
-| [Homepage world](./homepage.md) | `PortfolioWorld` and the scroll-world engine |
-| [Blog](./blog.md) | Listing, article pages, markdown mapping, UI states |
-| [Blog API client](./blog-api.md) | Envelope, endpoints, mapping, caches, known API limits |
-| [SEO and theme](./seo-and-theme.md) | Head tags, sitemap plugin, light/dark theme |
-| [Testing](./testing.md) | Vitest unit tests, Playwright e2e, API mock |
-| [Source map](./source-map.md) | File-by-file index of `src/` and root config |
+| Document                            | What it covers                                           |
+| ----------------------------------- | -------------------------------------------------------- |
+| [Architecture](./architecture.md)   | Runtime shape, entrypoints, and module layout            |
+| [Development](./development.md)     | Local setup, scripts, environment variables, API rewrite |
+| [Routing](./routing.md)             | App Router paths, world hash, client navigation          |
+| [Homepage world](./homepage.md)     | `PortfolioWorld` and the scroll-world engine             |
+| [Blog](./blog.md)                   | Listing, article pages, markdown mapping, UI states      |
+| [Blog API client](./blog-api.md)    | Envelope, endpoints, mapping, caches, known API limits   |
+| [SEO and theme](./seo-and-theme.md) | Metadata, sitemap, light/dark theme                      |
+| [Testing](./testing.md)             | Vitest unit tests, Playwright e2e, API mock              |
+| [Source map](./source-map.md)       | File-by-file index of `app/`, `src/`, and root config    |
 
 ## What the app is
 
@@ -25,7 +25,7 @@ This directory documents the Nur Wachid homepage: a React + Vite single-page app
 - `/policy` is the site policy page.
 - Any other path shows a not-found page.
 
-The browser talks to the blog API at `/api/v1`. In development and preview, Vite proxies `/api` to `http://127.0.0.1:8080`.
+The server fetches blog records while rendering. Listing search and filters run in the browser against that payload. Next.js still rewrites `/api` to `http://127.0.0.1:8080` for any remaining same-origin API calls.
 
 ## Start here
 

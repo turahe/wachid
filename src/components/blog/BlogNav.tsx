@@ -1,6 +1,6 @@
-import { BlogLink } from './BlogLink';
+import { BlogLink } from "./BlogLink";
 
-type BlogNavCurrent = 'blog' | 'article' | 'privacy' | 'policy';
+type BlogNavCurrent = "blog" | "article" | "privacy" | "policy";
 
 export function BlogNav({ current }: { current?: BlogNavCurrent }) {
   return (
@@ -15,22 +15,22 @@ export function BlogNav({ current }: { current?: BlogNavCurrent }) {
         </BlogLink>
         <BlogLink
           href="/blog"
-          className={`blog-nav__link ${current === 'blog' ? 'is-active' : ''}`}
-          aria-current={current === 'blog' ? 'page' : undefined}
+          className={`blog-nav__link ${current === "blog" ? "is-active" : ""}`}
+          aria-current={current === "blog" ? "page" : undefined}
         >
           Blog
         </BlogLink>
         <BlogLink
           href="/privacy"
-          className={`blog-nav__link ${current === 'privacy' ? 'is-active' : ''}`}
-          aria-current={current === 'privacy' ? 'page' : undefined}
+          className={`blog-nav__link ${current === "privacy" ? "is-active" : ""}`}
+          aria-current={current === "privacy" ? "page" : undefined}
         >
           Privacy
         </BlogLink>
         <BlogLink
           href="/policy"
-          className={`blog-nav__link ${current === 'policy' ? 'is-active' : ''}`}
-          aria-current={current === 'policy' ? 'page' : undefined}
+          className={`blog-nav__link ${current === "policy" ? "is-active" : ""}`}
+          aria-current={current === "policy" ? "page" : undefined}
         >
           Policy
         </BlogLink>

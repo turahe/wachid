@@ -1,7 +1,7 @@
-import type { Article } from '../../blog/types';
-import { formatArticleDate, readingLabel } from '../../blog/format';
-import { BlogAuthor } from './BlogAuthor';
-import { BlogLink } from './BlogLink';
+import type { Article } from "../../blog/types";
+import { formatArticleDate, readingLabel } from "../../blog/format";
+import { BlogAuthor } from "./BlogAuthor";
+import { BlogLink } from "./BlogLink";
 
 export function BlogArticleHeader({ article }: { article: Article }) {
   return (

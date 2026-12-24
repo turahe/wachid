@@ -3,34 +3,36 @@
 ## Requirements
 
 - Node.js 27 (`v27.0.0-alpha.0.4.0`, pinned in `.nvmrc`) and npm
-- The homepage Vite server on port `8443` by default
+- The homepage Next.js server on `$PORT` when set, otherwise Next.js auto port (default `3000`, then the next free port)
 - The blog API on `http://127.0.0.1:8080` if you want live posts
 
-This project is often run inside Figma Make, where the Vite server is already started. Outside that environment, start it yourself.
+Start the app with `npm run dev` when a server is not already running. The Next scripts preload `scripts/node27-headers.cjs` so Node 27 request headers stay compatible with Next.js 16.
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Vite dev server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview the production build |
-| `npm run format` | Format with oxfmt |
-| `npm run test:unit` | Vitest, single run |
-| `npm run test:e2e` | Playwright against the Vite server |
-| `npm test` | Vitest watch mode |
+| Command             | Purpose                               |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Next.js dev server                    |
+| `npm run build`     | Production build                      |
+| `npm run start`     | Serve the production build            |
+| `npm run preview`   | Same as `start`                       |
+| `npm run format`    | Format with oxfmt                     |
+| `npm run test:unit` | Vitest, single run                    |
+| `npm run test:e2e`  | Playwright against the Next.js server |
+| `npm test`          | Vitest watch mode                     |
 
 ## Environment
 
-| Variable | Default | Used by |
-| --- | --- | --- |
-| `PORT` | `8443` | Vite server and Playwright `baseURL` |
-| `VITE_HOST` | `0.0.0.0` | Vite bind address |
-| `VITE_PUBLIC_URL` | `/` | Asset base, canonical/sitemap base |
-| `VITE_BLOG_API_URL` | `/api/v1` | Browser blog client base URL |
-| `BLOG_API_ORIGIN` | `http://127.0.0.1:8080` | Vite `/api` proxy target |
+| Variable                   | Default                  | Used by                                                                                                                                   |
+| -------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                     | unset                    | Next.js server and Playwright `baseURL`. Unset in `next dev` lets Next.js pick 3000 or the next free port. Playwright defaults to `3000`. |
+| `allowedDevOrigins`        | `127.0.0.1`              | Lets Playwright load Next.js dev assets from `127.0.0.1`                                                                                  |
+| `NEXT_PUBLIC_SITE_URL`     | `http://127.0.0.1:$PORT` | Canonical metadata, sitemap, robots. `$PORT` is the bound port after Next.js starts.                                                      |
+| `NEXT_PUBLIC_BLOG_API_URL` | `/api/v1`                | Browser blog client and media URLs                                                                                                        |
+| `BLOG_API_URL`             | unset                    | Optional absolute server fetch base                                                                                                       |
+| `BLOG_API_ORIGIN`          | `http://127.0.0.1:8080`  | Server fetch origin and `/api` rewrite target                                                                                             |
 
-`VITE_BLOG_API_URL` is read in the browser bundle. Leave it unset for local work so requests stay same-origin and the proxy can forward them.
+Leave `NEXT_PUBLIC_BLOG_API_URL` unset for local work so browser requests stay same-origin and the rewrite can forward them. Server renders call the blog API origin directly.
 
 ## Blog API locally
 
@@ -53,10 +55,10 @@ Public reads used by this app:
 - `GET /api/v1/categories`
 - `GET /api/v1/users/:id`
 
-Vite proxies `/api` in both `server` and `preview`, so the browser can call `/api/v1/posts` on port 8443. Direct browser calls to port 8080 need `CORS_ORIGINS` on the API to include the homepage origin.
+Next.js rewrites `/api` to the blog API, so the browser can call `/api/v1/posts` on the homepage port. Direct browser calls to port 8080 need `CORS_ORIGINS` on the API to include the homepage origin.
 
 Only published posts appear on `/blog`. An empty API produces the empty listing state, not the old mock articles.
 
 ## Production hosting notes
 
-Blog and legal routes are History API paths. The static host must serve `index.html` for `/blog`, `/blog/:slug`, `/privacy`, and `/policy`. The sitemap lists `/`, `/blog`, `/privacy`, and `/policy`; article URLs are not generated at build time because posts live in the API.
+This app needs a Node server, or another Next.js host, so blog and legal routes can render on the server. The sitemap lists `/`, `/blog`, published article URLs, `/privacy`, and `/policy`.
