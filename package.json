@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "NODE_OPTIONS='--require ./scripts/node27-headers.cjs' next dev --hostname 0.0.0.0",
     "build": "next build",
+    "pages:build": "PAGES_STATIC_EXPORT=1 next build",
     "start": "NODE_OPTIONS='--require ./scripts/node27-headers.cjs' next start --hostname 0.0.0.0",
     "preview": "NODE_OPTIONS='--require ./scripts/node27-headers.cjs' next start --hostname 0.0.0.0",
     "format": "oxfmt",
@@ -35,7 +36,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": ">=27.0.0-alpha.0.1.0"

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Article } from "../blog/types";
 import { BlogHero } from "../components/blog/BlogHero";
 import { BlogListing } from "../components/blog/BlogListing";
@@ -28,15 +27,13 @@ export default function BlogPage({
         <BlogNav current="blog" />
         <main id="blog-main">
           <BlogHero />
-          <Suspense fallback={<p className="blog-empty">Loading articles…</p>}>
-            <BlogListing
-              articles={articles}
-              categories={categories}
-              initialSearch={search}
-              initialCategory={category}
-              error={error}
-            />
-          </Suspense>
+          <BlogListing
+            articles={articles}
+            categories={categories}
+            initialSearch={search}
+            initialCategory={category}
+            error={error}
+          />
         </main>
         <SiteFooter />
       </div>

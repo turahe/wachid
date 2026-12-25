@@ -27,7 +27,7 @@ The homepage skip link uses `#sw-top`. The brand link uses `#/world`.
 
 ## Search query
 
-`app/blog/page.tsx` reads `?q=` and `?category=` on the server and seeds the listing. Typing or changing a category filters the already loaded articles in the browser and rewrites the query string with `router.replace`.
+`BlogListing` reads `?q=` and `?category=` in the browser and filters the articles already rendered on `/blog`. Typing or changing a category rewrites the query string with `router.replace`.
 
 ## Refresh and back/forward
 

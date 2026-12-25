@@ -14,6 +14,7 @@ Start the app with `npm run dev` when a server is not already running. The Next 
 | ------------------- | ------------------------------------- |
 | `npm run dev`       | Next.js dev server                    |
 | `npm run build`     | Production build                      |
+| `npm run pages:build` | Static export to `out/` for Cloudflare Pages |
 | `npm run start`     | Serve the production build            |
 | `npm run preview`   | Same as `start`                       |
 | `npm run format`    | Format with oxfmt                     |
@@ -61,4 +62,24 @@ Only published posts appear on `/blog`. An empty API produces the empty listing 
 
 ## Production hosting notes
 
-This app needs a Node server, or another Next.js host, so blog and legal routes can render on the server. The sitemap lists `/`, `/blog`, published article URLs, `/privacy`, and `/policy`.
+Local `npm run build` still produces a Node server app. Cloudflare Pages hosts a static export, so CI runs `npm run pages:build` and uploads `out/`.
+
+The GitHub Action in `.github/workflows/cloudflare-pages.yml` deploys `main` to production and pull requests to preview URLs. Create the Pages project first, or let the first Wrangler deploy create `wachid`.
+
+Repository secrets:
+
+| Secret                   | Purpose                                      |
+| ------------------------ | -------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`   | Token with Account → Cloudflare Pages → Edit |
+| `CLOUDFLARE_ACCOUNT_ID`  | Cloudflare account ID                        |
+
+Repository variables:
+
+| Variable                      | Default                     | Purpose                                              |
+| ----------------------------- | --------------------------- | ---------------------------------------------------- |
+| `BLOG_API_ORIGIN`             | required                    | Public blog API origin used while generating HTML    |
+| `NEXT_PUBLIC_BLOG_API_URL`    | `$BLOG_API_ORIGIN/api/v1`   | Browser blog API base. Pages has no `/api` rewrite.  |
+| `NEXT_PUBLIC_SITE_URL`        | `https://wachid.pages.dev`  | Canonical URLs, sitemap, and robots                  |
+| `CLOUDFLARE_PAGES_PROJECT`    | `wachid`                    | Pages project name                                   |
+
+The sitemap lists `/`, `/blog`, published article URLs, `/privacy`, and `/policy`. Article HTML is generated at build time, so a new post appears after the next Pages deploy.

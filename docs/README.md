@@ -7,7 +7,7 @@ This directory documents the Nur Wachid homepage: a Next.js app with a scroll-dr
 | Document                            | What it covers                                           |
 | ----------------------------------- | -------------------------------------------------------- |
 | [Architecture](./architecture.md)   | Runtime shape, entrypoints, and module layout            |
-| [Development](./development.md)     | Local setup, scripts, environment variables, API rewrite |
+| [Development](./development.md)     | Local setup, scripts, environment variables, Pages deploy |
 | [Routing](./routing.md)             | App Router paths, world hash, client navigation          |
 | [Homepage world](./homepage.md)     | `PortfolioWorld` and the scroll-world engine             |
 | [Blog](./blog.md)                   | Listing, article pages, markdown mapping, UI states      |

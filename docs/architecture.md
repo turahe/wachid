@@ -63,4 +63,5 @@ The App Router mounts `PortfolioWorld`, the blog pages, the legal pages, and the
 `next.config.ts` wires:
 
 - `@` alias to `src`
-- `/api` rewrite to the blog API
+- `/api` rewrite to the blog API during local and Node hosting
+- `output: 'export'` when `PAGES_STATIC_EXPORT=1`, which writes the Cloudflare Pages files to `out/`

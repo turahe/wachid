@@ -19,7 +19,7 @@ The homepage talks to the public Go blog API. Client code lives in `src/blog/`.
 
 Default: `/api/v1`.
 
-Override the browser base with `NEXT_PUBLIC_BLOG_API_URL` when the API is on another origin. Server renders use `BLOG_API_URL` or `BLOG_API_ORIGIN`. Local Next.js already rewrites `/api`.
+Override the browser base with `NEXT_PUBLIC_BLOG_API_URL` when the API is on another origin. Server renders use `BLOG_API_URL` or `BLOG_API_ORIGIN`. Local Next.js already rewrites `/api`. Cloudflare Pages has no rewrite, so the Pages build must set `NEXT_PUBLIC_BLOG_API_URL` to the public API.
 
 ## Envelope
 

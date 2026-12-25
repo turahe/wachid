@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { listArticles } from "@/blog/server";
 import { siteUrl } from "@/seo/site";
 
-export const revalidate = 60;
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();

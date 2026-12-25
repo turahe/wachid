@@ -25,7 +25,7 @@ States:
 | No published posts | `No published articles yet.`                     |
 | Search/filter miss | `No articles match that search…`                 |
 
-The first listing HTML already includes the server-fetched articles. Later search or category changes filter that list in the browser and update the URL.
+The first listing HTML already includes the server-fetched articles. The listing island then reads `?q=` and `?category=` from the URL. Later search or category changes filter that list in the browser and update the query string.
 
 ### Detail — `app/blog/[slug]/page.tsx`
 
@@ -34,7 +34,7 @@ The route loads the article, related articles, and previous/next neighbors on th
 | Result        | UI                                           |
 | ------------- | -------------------------------------------- |
 | Route loading | `Loading article…`                           |
-| Unknown slug  | Article not found                            |
+| Unknown slug  | Page not found                               |
 | API failure   | Article unavailable                          |
 | Success       | header, TOC, body, share, prev/next, related |
 

@@ -6,7 +6,9 @@
 | ---------------------------- | ----------------------------------------------------- |
 | `app/`                       | App Router pages, metadata, sitemap, robots           |
 | `package.json`               | scripts and dependencies                              |
-| `next.config.ts`             | `@` alias, `/api` rewrite, and `127.0.0.1` dev origin |
+| `next.config.ts`             | `@` alias, `/api` rewrite, Pages static export        |
+| `.github/workflows/cloudflare-pages.yml` | Build `out/` and deploy Cloudflare Pages     |
+| `wrangler.jsonc`             | Pages project name and `out/` upload directory        |
 | `scripts/node27-headers.cjs` | Node 27 header preload for Next.js                    |
 | `postcss.config.mjs`         | Tailwind CSS v4 PostCSS plugin                        |
 | `vitest.config.ts`           | unit test runner                                      |

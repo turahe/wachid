@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { filterArticles, listingHref } from "../../blog/filterArticles";
 import type { Article } from "../../blog/types";
 import { BlogCategory } from "./BlogCategory";
@@ -27,17 +27,21 @@ export function BlogListing({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const queryParam = searchParams.get("q") ?? "";
-  const categoryParam = searchParams.get("category") ?? "All";
   const [search, setSearch] = useState(initialSearch);
   const [category, setCategory] = useState(initialCategory);
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   useEffect(() => {
-    setSearch(queryParam);
-    setCategory(categoryParam);
-  }, [queryParam, categoryParam]);
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      setSearch(params.get("q") ?? "");
+      setCategory(params.get("category") ?? "All");
+    };
+
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
 
   useEffect(() => {
     setVisible(PAGE_SIZE);

@@ -10,8 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import BlogDetailPage from "@/views/BlogDetailPage";
 import ArticleMissingPage from "@/views/ArticleMissingPage";
 
-export const revalidate = 60;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   try {
