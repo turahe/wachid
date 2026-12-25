@@ -64,4 +64,4 @@ The App Router mounts `PortfolioWorld`, the blog pages, the legal pages, and the
 
 - `@` alias to `src`
 - `/api` rewrite to the blog API during local and Node hosting
-- `output: 'export'` when `PAGES_STATIC_EXPORT=1`, which writes the Cloudflare Pages files to `out/`
+- `output: 'export'` when `PAGES_STATIC_EXPORT=1`, which writes the Cloudflare Workers static files to `out/`

@@ -7,6 +7,7 @@
     "dev": "NODE_OPTIONS='--require ./scripts/node27-headers.cjs' next dev --hostname 0.0.0.0",
     "build": "next build",
     "pages:build": "PAGES_STATIC_EXPORT=1 next build",
+    "deploy": "npm run pages:build && wrangler deploy",
     "start": "NODE_OPTIONS='--require ./scripts/node27-headers.cjs' next start --hostname 0.0.0.0",
     "preview": "NODE_OPTIONS='--require ./scripts/node27-headers.cjs' next start --hostname 0.0.0.0",
     "format": "oxfmt",

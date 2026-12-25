@@ -1,4 +1,4 @@
-name: Deploy Cloudflare Pages
+name: Deploy Cloudflare Workers
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare-pages-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: cloudflare-workers-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,8 +21,7 @@ jobs:
       PAGES_STATIC_EXPORT: "1"
       BLOG_API_ORIGIN: ${{ vars.BLOG_API_ORIGIN }}
       NEXT_PUBLIC_BLOG_API_URL: ${{ vars.NEXT_PUBLIC_BLOG_API_URL }}
-      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://wachid.pages.dev' }}
-      CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'wachid' }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -42,6 +41,10 @@ jobs:
             echo "Set the BLOG_API_ORIGIN repository variable to the public blog API origin."
             exit 1
           fi
+          if [ -z "$NEXT_PUBLIC_SITE_URL" ]; then
+            echo "Set the NEXT_PUBLIC_SITE_URL repository variable to the deployed site URL."
+            exit 1
+          fi
           if [ -z "$NEXT_PUBLIC_BLOG_API_URL" ]; then
             echo "NEXT_PUBLIC_BLOG_API_URL=${BLOG_API_ORIGIN%/}/api/v1" >> "$GITHUB_ENV"
           fi
@@ -51,9 +54,19 @@ jobs:
         run: npm run pages:build
 
       - name: Deploy
+        if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy out --project-name=${{ env.CLOUDFLARE_PAGES_PROJECT }}
+          command: deploy
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload preview version
+        if: github.event_name == 'pull_request'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: versions upload
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}

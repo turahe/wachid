@@ -14,7 +14,8 @@ Start the app with `npm run dev` when a server is not already running. The Next 
 | ------------------- | ------------------------------------- |
 | `npm run dev`       | Next.js dev server                    |
 | `npm run build`     | Production build                      |
-| `npm run pages:build` | Static export to `out/` for Cloudflare Pages |
+| `npm run pages:build` | Static export to `out/` for Cloudflare Workers |
+| `npm run deploy`    | Build `out/` and run `wrangler deploy` |
 | `npm run start`     | Serve the production build            |
 | `npm run preview`   | Same as `start`                       |
 | `npm run format`    | Format with oxfmt                     |
@@ -62,24 +63,23 @@ Only published posts appear on `/blog`. An empty API produces the empty listing 
 
 ## Production hosting notes
 
-Local `npm run build` still produces a Node server app. Cloudflare Pages hosts a static export, so CI runs `npm run pages:build` and uploads `out/`.
+Local `npm run build` still produces a Node server app. Cloudflare Workers hosts the static export in `out/`. `wrangler.jsonc` points `assets.directory` at that folder, so `npx wrangler deploy` uploads the site. Build first with `npm run pages:build`, or use `npm run deploy`.
 
-The GitHub Action in `.github/workflows/cloudflare-pages.yml` deploys `main` to production and pull requests to preview URLs. Create the Pages project first, or let the first Wrangler deploy create `wachid`.
+The GitHub Action in `.github/workflows/cloudflare-pages.yml` deploys `main` with `wrangler deploy` and uploads pull request versions with `wrangler versions upload`.
 
 Repository secrets:
 
-| Secret                   | Purpose                                      |
-| ------------------------ | -------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`   | Token with Account → Cloudflare Pages → Edit |
-| `CLOUDFLARE_ACCOUNT_ID`  | Cloudflare account ID                        |
+| Secret                   | Purpose                                         |
+| ------------------------ | ----------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`   | Token with Account → Workers Scripts → Edit     |
+| `CLOUDFLARE_ACCOUNT_ID`  | Cloudflare account ID                           |
 
 Repository variables:
 
 | Variable                      | Default                     | Purpose                                              |
 | ----------------------------- | --------------------------- | ---------------------------------------------------- |
 | `BLOG_API_ORIGIN`             | required                    | Public blog API origin used while generating HTML    |
-| `NEXT_PUBLIC_BLOG_API_URL`    | `$BLOG_API_ORIGIN/api/v1`   | Browser blog API base. Pages has no `/api` rewrite.  |
-| `NEXT_PUBLIC_SITE_URL`        | `https://wachid.pages.dev`  | Canonical URLs, sitemap, and robots                  |
-| `CLOUDFLARE_PAGES_PROJECT`    | `wachid`                    | Pages project name                                   |
+| `NEXT_PUBLIC_BLOG_API_URL`    | `$BLOG_API_ORIGIN/api/v1`   | Browser blog API base. The Worker has no `/api` rewrite. |
+| `NEXT_PUBLIC_SITE_URL`        | required                    | Canonical URLs, sitemap, and robots                  |
 
-The sitemap lists `/`, `/blog`, published article URLs, `/privacy`, and `/policy`. Article HTML is generated at build time, so a new post appears after the next Pages deploy.
+The sitemap lists `/`, `/blog`, published article URLs, `/privacy`, and `/policy`. Article HTML is generated at build time, so a new post appears after the next deploy.
